@@ -131,8 +131,15 @@
       "sourceType": "github",
       "sourceCommit": "1e7795cc6f457f44f3a452a5ed20158244f8fec5",
       "sourcePath": "output_skills/ai/claude-code/launching-agent-teams",
-      "computedHash": "7b6686716c246349141774abb653a701213db56e8c6fac79f698b4930f132671",
-      "syncedAt": "2026-05-27T10:40:49Z"
+      "computedHash": "a4878cf3b9e12d3b533cc9d3f827c0549ff7f82d1b3ec52fe936f4fc23412607",
+      "syncedAt": "2026-05-27T10:40:49Z",
+      "upstreamPackageHash": "7b6686716c246349141774abb653a701213db56e8c6fac79f698b4930f132671",
+      "adapted": true,
+      "localReview": {
+        "date": "2026-12-01",
+        "disposition": "local-adaptation",
+        "note": "Scopes operational details to Claude Code, removes fixed staffing counts, and preserves existing authorization and consequential-action boundaries. No new upstream revision claimed."
+      }
     },
     "llm-council": {
       "source": "saski/skill-factory",

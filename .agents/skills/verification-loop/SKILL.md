@@ -1,8 +1,9 @@
 ---
 name: verification-loop
 description: Verify work with repository checks and report local and target-environment results separately.
-origin: ECC
 license: MIT
+metadata:
+  origin: ECC
 ---
 
 # Verification Loop Skill
@@ -60,16 +61,17 @@ Issues to Fix:
 
 ## Continuous Mode
 
-For long sessions, run verification every 15 minutes or after major changes:
+Run the narrowest useful checks when behavior, dependencies, configuration, or
+integration changes. Re-run affected checks after conflict resolution or when
+the tested revision or environment is no longer current. Retain the repository's
+required completion gates; elapsed time alone does not justify rerunning an
+unchanged suite.
 
-```markdown
-Set a mental checkpoint:
-- After completing each function
-- After finishing a component
-- Before moving to next task
-
-Re-run the relevant checks.
-```
+For consequential changes, include the tested revision, intended and observed
+consequences, remaining uncertainty, and the basis for human or automated review.
+Check important acceptance criteria independently of the generated implementation;
+an agent's explanation and self-written tests can share the same wrong assumption.
+Verification evidence does not grant merge, deployment, or policy-change authority.
 
 ## Integration with Hooks
 

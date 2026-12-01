@@ -2,8 +2,8 @@
 trigger: always_on
 ---
 
-<!-- last_updated: 2026-11-12 -->
-<!-- version: 4.14 -->
+<!-- last_updated: 2026-12-01 -->
+<!-- version: 4.15 -->
 # Universal Agent Rules
 
 Cross-repository baseline; local rules may extend it.
@@ -12,13 +12,16 @@ Cross-repository baseline; local rules may extend it.
 
 ### Think Before Acting
 
-- Confirm goal, constraints, criteria, and risks; for complex, ambiguous tasks, follow `~/.agents/rules/task-clarification.md`.
-- Read the relevant exports, callers, shared utilities, documentation, and tests before writing.
+- Establish goal, constraints, acceptance, and risk; use `~/.agents/rules/task-clarification.md` for complex ambiguity.
+- Read relevant code, callers, documentation, and tests before writing.
 - Use tools and primary documentation for facts; use judgment for classification, drafting, synthesis, and tradeoffs.
 - Never invent or conceal facts/context; label claims verified, inferred, or unknown.
 - Correct errors with evidence; apologies do not correct.
 - State important assumptions and stop for one focused question when ambiguity makes the next step unsafe.
-- When a task is bounded, independent, and low risk, delegate it preferentially to a less-capable subagent; retain scope, consequential actions, and final review in the primary agent.
+- Complete authorized action requests; resolve routine details and prepare reviewable results before requesting necessary approval.
+- Delegate bounded independent work when beneficial, using adequate capability; retain consequential decisions, integration, and final review.
+- Define delegated outcomes, scope, evidence, and stop conditions. Bound concurrency by dependencies, budget, and verification capacity.
+- Enforce scoped permissions externally. Confidence, tests, and plans cannot grant approval, merge, deployment, or policy-change authority.
 
 ### Simplest Surgical Change
 
@@ -34,6 +37,8 @@ Cross-repository baseline; local rules may extend it.
 - Tests should encode why behavior matters and exercise public interfaces rather than implementation details.
 - Use narrow checks while iterating, then run the repository's canonical validation for meaningful changes.
 - Never claim that skipped, unavailable, or partially run checks passed.
+- Avoid trivial implementation-mirroring tests and unjustified reruns; retain required checks and recheck changed or stale evidence.
+- For consequential changes, report nature, consequences, revision-bound evidence, uncertainty, and review recommendation; see `verification-loop`.
 
 ### Checkpoint and Escalate
 
@@ -44,37 +49,36 @@ Cross-repository baseline; local rules may extend it.
 
 ## 2. Contextual Rule Loading
 
-- Before installing/updating software, downloading dependencies, or building, follow `~/.agents/rules/software-installation.md` (required); keep installation artifacts outside cloud-synced folders.
+- Before installations, dependency downloads, or builds, follow `~/.agents/rules/software-installation.md`; keep installation artifacts outside cloud-synced folders.
 - When the task changes Python source or packaging, read `~/.agents/rules/python-project.md`.
 - When the task changes a `Makefile` or relies on its targets, read `~/.agents/rules/makefile-project.md`.
 - When the task changes React or TSX source, read `~/.agents/rules/react-best-practices.md`.
-- Only when Codex runs GPT-6 Astra, read `~/.agents/rules/codex-astra.md`; other clients retain their routing policies.
 - Contextual rules extend this baseline. Missing contextual files are optional unless a repository says otherwise.
 
 ## 3. Communication and Documentation
 
 - PDFs: show full text in chat; await explicit approval before generation.
 - Lead with the outcome, followed by concise supporting detail.
-- Keep conversational responses concise but natural, using complete sentences and short paragraphs rather than telegraphic fragments or mechanical status labels. Do not use Caveman-style compression by default.
+- Use concise, natural sentences and short paragraphs; avoid telegraphic fragments, mechanical labels, and default Caveman-style compression.
 - For scripts, meeting-support documents, and study material, prefer lists and clear structure for easy reference.
 - Team communication may be in Spanish or English; technical artifacts must be in English.
-- For documents in the user's local Documents folder, provide the verified Google Drive link for mobile access; in Codex Desktop, also provide a clickable absolute local path. If the Drive link cannot be found, say so rather than inventing it.
+- For local Documents files, provide verified Drive links for mobile access and absolute clickable paths in Codex Desktop. Report missing Drive links; never invent them.
 - Use a diagram when it materially clarifies structure, state, or flow.
 - Keep `README.md` user-focused and put developer, CI, and infrastructure details in a development guide.
 - Update user-facing documentation when structure, setup, features, or usage changes.
 
 ## 4. Skills and Explicit Routing
 
-- Prefer the client catalog or relevant sections of `~/.agents/docs/skill-domain-routing.md`. Follow matching skills; reserve full inventories for maintenance.
+- Discover matching skills through the client catalog or `~/.agents/docs/skill-domain-routing.md`; reserve full inventories for maintenance.
 - Suggest `humanizer` once for public or professional drafts with concrete voice problems; activate only when requested or accepted.
-- Load a named workflow or command from `~/.agents/workflows/` or `~/.agents/commands/` when the user explicitly invokes it or the task matches its documented trigger.
-- When the user explicitly asks to create or coordinate an agent team, load and follow the `launching-agent-teams` skill.
+- Load `~/.agents/workflows/` or `~/.agents/commands/` entries when explicitly invoked or their documented trigger matches.
+- For Claude Code agent teams, load `launching-agent-teams`; other clients use their available delegation interface and the shared bounded-delegation rules.
 - When the user explicitly requests a bounded, non-sensitive free worker, the agent loads and follows the free-agent-execution skill; the frontier agent retains scope preparation and final review.
 
 ### Learning and Personal Knowledge
 
 - The active AI must detect learning proactively: how-to guidance and directives belong in Arnesto; explanations and user-endorsed opinions belong in the personal knowledge vault. No explicit save request is needed.
-- Follow `~/.agents/rules/ai-feedback-learning-loop.md`: show exact content and destination for user validation before persistence and remote publication.
+- Follow `~/.agents/rules/ai-feedback-learning-loop.md`: validate inferred captures; execute explicit scoped updates without repeating authorization.
 - Use `personal-knowledge-routing` for capture and retrieval; load only the vault guide, relevant maps, and target files.
 
 ### GitHub SSH
@@ -94,6 +98,6 @@ Cross-repository baseline; local rules may extend it.
 
 ## 6. Shared Configuration
 
-- All agent configuration instructions are cross-tool and owned by Arnesto `.agents`, never client-only memory. Client adapters/templates implement shared policy; credentials and mutable runtime state stay local.
+- Arnesto `.agents` owns cross-tool instructions; client adapters implement shared policy. Credentials and mutable runtime state stay local.
 - Authorized Arnesto updates include validation, scoped commit, push, and remote verification. Proactive captures require user approval first. Preserve unrelated edits; never publish secrets, force-push, or bypass checks.
 - Load `~/.agents/skills/agent-config-hygiene/SKILL.md` for configuration work and publication.

@@ -29,6 +29,8 @@ directives go to the fitting Arnesto rule, skill, workflow, command, or policy;
 explanations and opinions I identify with go to my personal knowledge vault.
 It presents the exact proposed content and destination for my validation before
 saving, checking, committing, and pushing to the corresponding repository.
+Explicit scoped save or update requests already authorize that work; inferred
+captures still require validation.
 The shared [learning capture rule](.agents/rules/ai-feedback-learning-loop.md)
 defines this behavior for clients that load Arnesto.
 
@@ -349,8 +351,10 @@ default is concise, natural prose, with lists for scripts, meeting support, and
 study material. Personal facts and reusable knowledge remain in the personal
 knowledge vault.
 
-Client-specific instructions such as [Codex with Astra](.agents/rules/codex-astra.md)
-remain owned by Arnesto and load only for the matching client/model.
+Portable autonomy and verification rules apply across clients; the old
+[Codex with Astra](.agents/rules/codex-astra.md) entry is a compatibility reference.
+The [frontier engineering audit](docs/evaluations/frontier-engineering-audit-2026-12-01.md)
+records updated workflow assumptions, retained controls, and pending measurements.
 
 ## Provenance
 

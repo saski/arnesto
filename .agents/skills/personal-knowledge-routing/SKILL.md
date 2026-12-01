@@ -1,6 +1,6 @@
 ---
 name: personal-knowledge-routing
-description: Route learning between Arnesto and the personal knowledge vault. Trigger proactively when how-to guidance, directives, explanations, or user-endorsed opinions appear, without waiting for a save request; also use for explicit capture, retrieval, or organization of personal knowledge. Obtain user validation before persisting and publishing detected learning.
+description: Route learning between Arnesto and the personal knowledge vault. Use for explicit capture, retrieval, organization, or proactive learning candidates. Validate unsolicited inferred captures before persistence; carry out explicit scoped updates under existing authorization.
 ---
 
 # Personal Knowledge Routing
@@ -13,7 +13,9 @@ The active AI detects capture candidates without an explicit user request.
 Follow `~/.agents/rules/ai-feedback-learning-loop.md` to prepare exact content
 and destination, inform the user, obtain validation, then persist and publish
 to the owning repository. Detection alone is not approval. Explicit retrieval
-requests do not require capture approval when no content changes.
+requests do not require capture approval when no content changes. Explicit,
+scoped save or update requests already authorize the necessary persistence and
+publication; ask only about unresolved scope, endorsement, or destination.
 
 ## Repositories
 
@@ -77,13 +79,13 @@ Do not read the whole vault unless the user explicitly asks for a full audit.
 - Before writing an Obsidian wikilink, verify that the target note exists.
 - If the target is uncertain, write plain text or a relative Markdown path instead of creating a broken wikilink.
 - After vault edits, run `make check` from `/Users/saski/Code/personal-knowledge-vault`.
-- The vault pre-commit hook and scheduled GitHub workflow also run `make check`.
+- The vault pre-commit hook runs `make check`. Inspect the current repository workflow before claiming hosted CI is enabled; a retained disabled workflow is not running CI.
 
 ## Good Defaults
 
 - When a how-to or operational directive appears: propose the smallest fitting Arnesto artifact, retaining its scope.
 - When an explanation or a user-endorsed opinion appears: propose an attributed `notes/` update without waiting for a save request.
 - For "remember this about me": propose a concise `portfolio/` update only if the source is stable.
-- For "save this idea": propose a `notes/` page and a link from a relevant `maps/` page.
+- For "save this idea": update the relevant `notes/` page and navigation within the authorized scope; clarify only unresolved endorsement or destination.
 - For "capture this conversation": propose raw or summary material under `inbox/` or `notes/`, with portfolio promotion reviewed separately.
 - For "make agents aware": keep operational instructions in Arnesto and supporting explanatory knowledge in the vault.

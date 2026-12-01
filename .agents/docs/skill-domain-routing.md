@@ -43,7 +43,7 @@ Skills:
 - `story-splitting` - Use when requirements are too large or contain linguistic split signals.
 - `hamburger-method` - Use to build vertical slices across product, UI, domain, and infrastructure layers.
 - `shape-up` - Use for fixed-appetite product shaping with variable scope.
-- `planning-with-files` - Use for multi-step projects that need persistent task, findings, and progress files.
+- `planning-with-files` - Use when durable task state is needed for recovery, handoff, or coordination; reuse existing plans without tool-count triggers.
 - `openspec` - Use for OpenSpec, OPSX, spec-driven development, change proposals, delta specs, durable feature planning, and docs/thoughts-first OpenSpec initialization.
 - `align` - Use to present and confirm a design, plan, or technical approach in progressive chunks before implementation.
 - `fic-create-plan` - Use to turn research or a task description into a phased implementation plan.
@@ -179,7 +179,7 @@ Skills:
 - `find-skills` - Use to discover installable external skills.
 - `ai-patterns` - Use for augmented coding patterns, anti-patterns, and steering techniques.
 - `ai-coding-interview` - Use for guided or timed AI-assisted backend coding interview practice with a visible numbered plan, bounded vertical slices, and rubric-based scoring.
-- `launching-agent-teams` - Use to create agent teams, spawn teammates, or coordinate parallel agents (Claude Code).
+- `launching-agent-teams` - Use for Claude Code teammate APIs; other clients use their own delegation interfaces.
 - `lean-ai-adoption-coach` - Use for pragmatic AI adoption decisions and guardrails.
 
 ## Product Strategy, Discovery, and Prioritization
@@ -260,11 +260,11 @@ Skills:
 
 Tags: `wiki`, `obsidian`, `knowledge-management`, `ingest`, `links`, `research`, `personal-context`
 
-Use when information should be captured, routed, queried, synthesized, linked, or maintained as durable knowledge. The active AI also detects learning without a save request: how-to guidance and directives go to Arnesto; explanations and user-endorsed opinions go to the vault. Both routes require user validation before persistence and publication.
+Use when information should be captured, routed, queried, synthesized, linked, or maintained as durable knowledge. The active AI also detects learning without a save request: how-to guidance and directives go to Arnesto; explanations and user-endorsed opinions go to the vault. Unsolicited inferred captures require validation; explicit scoped updates already authorize persistence and publication.
 
 Skills:
 
-- `personal-knowledge-routing` - Proactively route learning to Arnesto or the personal vault, prepare exact proposals for user validation, then persist and publish approved captures; also use for retrieval.
+- `personal-knowledge-routing` - Route explicit updates and retrieval to Arnesto or the personal vault; propose unsolicited inferred captures for validation before persistence.
 - `llm-wiki` - Use for the foundational raw to wiki to schema knowledge architecture.
 - `obsidian-cli` - Use for Obsidian vault CLI operations, note management, and plugin or theme development.
 - `vault-artifact-toolchain` - Use for Mermaid, Marp, Excalidraw, notebooklm-py, yt-dlp, markitdown, and Makefile vault artifact workflows.

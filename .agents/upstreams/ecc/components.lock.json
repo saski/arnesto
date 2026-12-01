@@ -17,8 +17,8 @@
       "source_path": ".agents/skills/verification-loop",
       "local_path": ".agents/skills/verification-loop",
       "owner": "saski",
-      "reason": "Adapts ECC target-environment acceptance reporting to repository-owned checks and tool-independent workflows.",
-      "review_date": "2026-11-26",
+      "reason": "Adapts ECC verification to repository-owned, change-driven checks, revision-bound evidence, independent acceptance criteria, and separate target-environment reporting.",
+      "review_date": "2026-12-01",
       "status": "pilot"
     },
     {

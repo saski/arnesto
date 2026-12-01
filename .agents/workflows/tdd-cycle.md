@@ -5,7 +5,10 @@ description: Red-Green-Refactor cycle for rigorous Test-Driven Development.
 # TDD Cycle Workflow
 
 ## Protocol
-Follow the Red-Green-Refactor cycle for every functional change.
+Use Red-Green-Refactor for new behavior and bug fixes whenever practical.
+Keep repository-mandated tests. For documentation, mechanical changes, or an
+exploratory spike where a failing behavior test is not meaningful, choose and
+record the relevant verification instead of manufacturing a test.
 
 ### 1. RED (Failing Test)
 -   **Step**: Write a SINGLE test case that targets the new functionality.
@@ -24,5 +27,5 @@ Follow the Red-Green-Refactor cycle for every functional change.
 
 ## Rules
 -   **Baby Steps**: One test at a time.
--   **No Cheating**: Do not write source code before the failing test.
+-   **Behavior first**: In a TDD slice, observe the intended failure before implementing; do not weaken the acceptance contract to make generated code pass.
 -   **Validation**: Run the repo's canonical validation command, `make check`, before committing meaningful changes.

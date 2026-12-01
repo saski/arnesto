@@ -34,6 +34,21 @@ distinguish repository state from mutable local runtime state.
 7. Run focused checks while iterating and the repository's canonical validation
    after meaningful changes.
 
+## Reassess Evolving Assumptions
+
+- Separate durable invariants (permissions, privacy, truthfulness, acceptance
+  contracts) from model workarounds, client limitations, and workflow preferences.
+- When a model, tool, or workflow changes, recheck affected assumptions. Record
+  the old failure, relevant version, evidence, and a retain/revise/retire decision
+  in an existing evaluation or audit record; do not add a permanent rule for
+  every isolated failure.
+- Trial removal of a workaround on representative tasks with unchanged acceptance
+  criteria. Compare accepted results, human verification time, rework, and total
+  cost. Keep a rollback path and label untested improvements as hypotheses.
+- Review consequences of boundaries, abstractions, and coupling, including
+  conflicts, duplicated work, and verification backlog. New model capability
+  does not by itself justify broader permissions or weaker acceptance criteria.
+
 ## Decision rules
 
 - Always-loaded rules contain only behavior needed across most tasks.

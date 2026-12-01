@@ -30,7 +30,8 @@ For each phase:
 1. **Implement the changes**
    - Follow the plan's specifications
    - Adapt to what you find (plans are guides, not scripts)
-   - If something doesn't match, STOP and communicate:
+   - Resolve routine implementation mismatches within the authorized goal, scope, and acceptance criteria; record the adaptation and verify it.
+   - Stop when a mismatch changes requirements, permissions, risk, or the acceptance contract:
      ```
      Issue in Phase [N]:
      Expected: [what plan says]
@@ -68,15 +69,15 @@ For each phase:
 When things don't match the plan:
 - Think about WHY
 - The plan captures intent, but reality can differ
-- Communicate clearly before deviating
+- Communicate material deviations; resolve routine details within existing authorization
 - Document deviations in the plan
 
 #### Step 4: Resume Partial Work
 
 If plan has existing checkmarks:
-- Trust that completed work is done
+- Reconcile completed checkboxes with the current revision, artifacts, and recorded evidence; a checkbox alone is not proof
 - Pick up from first unchecked item
-- Verify previous work only if something seems off
+- Recheck previous work when its inputs, revision, dependencies, or environment changed, or its evidence is missing
 
 ### Context Management
 

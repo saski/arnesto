@@ -11,8 +11,8 @@
   },
   "entryPoint": {
     "status": "local-adaptation",
-    "installedFileSha256": "f259f93097ebab02c52fe39364dbe08bad67e1713fc91b4a9b4ff412a8fa02b5",
-    "decision": "Retain the existing portable task and trigger contract, updating only manual resume instructions. Upstream lifecycle hooks, transcript tools, autonomous modes, and extra templates are outside this import."
+    "installedFileSha256": "8c3655efcb11a819b1628586dcc2dbc651dd6896d9a1fdb2de634b1e92bdfb34",
+    "decision": "Local adaptation reviewed 2026-12-01: use durable state for recovery and coordination; retire fixed tool-count and three-file rituals and unsupported causal promotion. Retain manual resume and source references; upstream hooks and autonomous modes remain outside this import."
   },
   "references": {
     "references/examples.md": {

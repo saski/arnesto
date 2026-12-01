@@ -1,9 +1,11 @@
 ---
 name: launching-agent-teams
-description: Launches agent teams with structured roles and task decomposition. Use when asked to create a team, spawn teammates, or coordinate multiple agents in parallel.
+description: Coordinate Claude Code agent teams with distinct ownership and bounded parallel work. Use when the task calls for Claude Code teammate APIs; use other clients' native delegation interfaces for their subagents.
 ---
 
-STARTER_CHARACTER = 🚀👥
+These setup steps and runtime constraints are specific to Claude Code. Verify
+current client capabilities before applying them; they are not universal limits
+on multi-agent work.
 
 ## Setup
 
@@ -59,11 +61,13 @@ Before spawning anything, understand:
 
 Each teammate should own a distinct, non-overlapping area. Overlap causes file conflicts and wasted tokens.
 
-Aim for 3-5 teammates. More than that creates coordination overhead that rarely pays off. Each teammate should have 5-6 tasks to stay productive.
+Start with the smallest team justified by independent deliverables. Bound work
+in progress by review capacity, integration dependencies, and the task's budget.
+Do not create work or extra teammates to meet a fixed count.
 
 Anti-patterns:
 - Two teammates editing the same file
-- A teammate with only one small task (just do it yourself)
+- Delegation whose coordination or verification cost exceeds its benefit
 - Roles so broad they inevitably overlap
 
 ### 3. Size Tasks Appropriately
@@ -93,7 +97,10 @@ For monitoring multiple teammates, split panes are better. Suggest tmux if avail
 
 ### 6. Create the Team
 
-Present the proposed team structure to the user for approval before spawning. The structure should cover:
+State the team structure and proceed when bounded delegation is already within
+the user's authorization. Obtain approval for unresolved spending, sensitive
+data exposure, shared or destructive actions, or required permission changes.
+Do not repeat an approval already supplied. The structure should cover:
 - Team goal
 - Number of teammates and their roles
 - What each teammate owns (specific files/modules)
@@ -122,7 +129,7 @@ From large-scale multi-agent projects:
 - **Decompose for true parallelism**: if all agents converge on the same bug/file, parallelization fails regardless of team size
 - **Design for agent orientation**: teammates entering fresh need rich context in their spawn prompts and CLAUDE.md — documentation is their primary interface
 - **Lightweight coordination**: file-based task lists + git conflict resolution work better than complex orchestration
-- **Acknowledge hard limits**: autonomous agents have ceilings — plan for human verification of critical outcomes
+- **Verify outcomes**: define acceptance evidence and recovery before execution; retain human judgment for consequential uncertainty and required approval boundaries
 
 ## Cleanup
 

@@ -1,6 +1,6 @@
 ---
 name: planning-with-files
-description: Implements Manus-style file-based planning to organize and track progress on complex tasks. Creates task_plan.md, findings.md, and progress.md. Use when asked to plan out, break down, or organize a multi-step project, research task, or any work requiring >5 tool calls. Resume from the planning files after a context reset.
+description: Maintain durable task state for work that needs context recovery, a handoff, or coordination across dependent steps. Use when asked for file-backed planning or when losing decisions and evidence would impede continuation. Reuse an existing plan; tool-call count alone is not a trigger.
 license: MIT
 ---
 
@@ -19,7 +19,9 @@ Filesystem = Disk (persistent, unlimited)
 
 ## Quick Start
 
-Before ANY complex task, create these three files:
+Reuse the repository's existing plan or handoff. Create the smallest durable
+record that supports continuation; split into these files only when each has
+a distinct purpose:
 
 1. **task_plan.md** — Track phases and progress
 2. **findings.md** — Store research and discoveries
@@ -38,18 +40,20 @@ existing files.
 | File | Purpose | When to Update |
 |------|---------|----------------|
 | `task_plan.md` | Phases, progress, decisions | After each phase |
-| `findings.md` | Research, discoveries | After ANY discovery |
-| `progress.md` | Session log, test results | Throughout session |
+| `findings.md` | Research, discoveries | After decision-relevant findings |
+| `progress.md` | Evidence, blockers, next action | At meaningful checkpoints |
 
 ## Critical Rules
 
-### 1. Create Plan First
-Never start a complex task without `task_plan.md`. Non-negotiable.
+### 1. Preserve the Contract
+Record the goal, constraints, acceptance checks, important decisions, and next
+action when they need to survive a handoff or context loss. Do not duplicate
+an existing OpenSpec, FIC plan, or task record merely to match these filenames.
 
-### 2. The 2-Action Rule
-> "After every 2 view/browser/search operations, IMMEDIATELY save key findings to text files."
-
-This prevents visual/multimodal information from being lost.
+### 2. Checkpoint Valuable Evidence
+Save hard-to-recover observations and source references before they can be lost,
+and checkpoint at phase boundaries, handoffs, or significant decisions. Avoid
+fixed tool-count rituals that produce more record-keeping than useful evidence.
 
 ### 3. Read Before Decide
 Before major decisions, read the plan file. This keeps goals in your attention window.
@@ -61,8 +65,9 @@ After completing any phase:
 - Log any errors encountered
 - Note files created/modified
 
-### 5. Log ALL Errors
-Every error goes in the plan file. This builds knowledge and prevents repetition.
+### 5. Record Useful Failures
+Record failures that change the next action, explain a blocker, or would be
+costly to rediscover. Omit repetitive transient noise and sensitive values.
 
 ### 6. Never Repeat Failures
 ```
@@ -89,7 +94,7 @@ ATTEMPT 3: Broader Rethink
   → Search for solutions
   → Consider updating the plan
 
-AFTER 3 FAILURES: Escalate to User
+WHEN BLOCKED OR THE AGREED RETRY BUDGET IS EXHAUSTED: Escalate
   → Explain what you tried
   → Share the specific error
   → Ask for guidance
@@ -98,10 +103,9 @@ AFTER 3 FAILURES: Escalate to User
 ## When to Use This Pattern
 
 **Use for:**
-- Multi-step tasks (3+ steps)
-- Research tasks
-- Building/creating projects
-- Tasks spanning many tool calls
+- Work requiring recovery across sessions or contexts
+- Research with evidence that is expensive to reconstruct
+- Coordination with dependencies, owners, or acceptance gates
 
 **Skip for:**
 - Simple questions
@@ -126,9 +130,10 @@ AFTER 3 FAILURES: Escalate to User
 | State goals once and forget | Re-read plan before decisions |
 | Hide errors and retry silently | Log errors to plan file |
 | Stuff everything in context | Store large content in files |
-| Start executing immediately | Create plan file FIRST |
+| Lose the task contract | Reuse a durable plan when recovery requires it |
 | Repeat failed actions | Track attempts, mutate approach |
 
 ---
 
-**This pattern is why Manus went from launch to $2B acquisition in 8 months.**
+Reference templates are examples, not mandatory ceremony. Measure recovery
+quality and human reading cost before adding more records.

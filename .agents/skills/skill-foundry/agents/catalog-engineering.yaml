@@ -1187,7 +1187,7 @@ skills:
     platforms:
       - claude
     overlap_with: []
-    notes: "Claude Code agent teams with structured roles; requires teammate APIs."
+    notes: "Claude Code teammate APIs only; size parallel work by independent deliverables, budget, and verification capacity."
 
   - name: refactoring-team
     category: artifact-creation
@@ -1233,7 +1233,7 @@ skills:
       - llm-wiki
       - wiki-capture
       - wiki-update
-    notes: "Proactively routes procedures and directives to Arnesto, explanations and user-endorsed opinions to the personal vault; requires user validation before persistence and publication. Also supports retrieval."
+    notes: "Routes explicit scoped updates and retrieval directly; unsolicited inferred captures require validation before persistence and publication."
 
   - name: vault-artifact-toolchain
     category: workflow-automation
@@ -1363,7 +1363,7 @@ skills:
       - cursor
     overlap_with:
       - fic-create-plan
-    notes: "Manus-style file-based planning. fic-create-plan is more structured with phases."
+    notes: "Durable task state for recovery, handoff, or coordination; reuse existing plans. fic-create-plan is more structured with phases."
 
   - name: strategic-compact
     category: workflow-automation
@@ -1395,7 +1395,7 @@ skills:
     overlap_with:
       - fic-validate-plan
       - xp-code-review
-    notes: "Structured post-change verification loop spanning build, lint, typecheck, test, and security checks."
+    notes: "Change-driven verification using repository checks, revision-bound evidence, and separate target acceptance; retain required gates."
 
   - name: refinement-loop
     category: workflow-automation

@@ -22,11 +22,13 @@ description: This meta-rule outlines the process for the AI to learn from user f
 *   Route explanations and user-endorsed opinions to the personal knowledge vault. Preserve attribution and distinguish source claims, verified facts, opinions, and inference; do not infer endorsement from sharing material or silence.
 *   Use `personal-knowledge-routing` to select the destination and `agent-config-hygiene` for Arnesto changes. Prefer updating an existing artifact over duplicating it; split mixed procedural and explanatory content when needed.
 
-In both routes, show the exact content and destination for user validation before persistence and publication. Detection alone is not approval; keep unapproved drafts outside active rules and canonical vault content.
+For unsolicited, inferred captures in either route, show the exact content and destination for user validation before persistence and publication. Detection alone is not approval; keep unapproved drafts outside active rules and canonical vault content.
+
+An explicit request to save, incorporate, or update scoped material authorizes the necessary edits, validation, and publication under the owning repository's rules. Reuse that authorization rather than requiring a second approval of routine wording or implementation choices. Ask only if the destination, endorsement, expanded scope, or consequential action remains unresolved. A request to review alone authorizes findings, not unrelated policy changes.
 
 ## 2. Implementation Steps: The Feedback Loop
 
-Upon identifying a learning opportunity, whether or not the user requested persistence, the AI MUST follow these steps:
+Use the following steps for a newly inferred capture. For an explicit authorized update, perform the relevant review, application, verification, and reporting steps directly.
 
 1.  **Acknowledge and Internalize Feedback:**
     *   Carefully review and understand the user's input, whether it's a direct correction, a suggestion, or an observation about the AI's performance or output.
@@ -60,8 +62,8 @@ Upon identifying a learning opportunity, whether or not the user requested persi
             3.  This assessment is preliminary and aims to highlight immediate, obvious dependencies, not to conduct an exhaustive system-wide audit with each proposal.
         *   **Explicitly state that the proposed capture awaits user validation before persistence and publication.**
 
-5.  **Await Explicit User Approval:**
-    *   **DO NOT** modify target Arnesto artifacts or canonical vault content until the user explicitly reviews the proposal and approves the specific changes. Standing publication authorization does not approve newly inferred learning. Do not ask again when the user has already approved the specific content, destination, and publication; material changes require fresh validation.
+5.  **Resolve Authorization:**
+    *   For unsolicited captures, do not modify target Arnesto artifacts or canonical vault content until the user validates the proposed capture. Standing publication authorization does not approve newly inferred learning. An explicit scoped update request already supplies authorization; do not ask again. Material expansion beyond that scope requires fresh validation.
 
 6.  **Apply Approved Changes and Confirm:**
     *   If the user approves the proposed update(s), use the appropriate tool to edit the target file(s) precisely as agreed.
@@ -83,7 +85,7 @@ Upon identifying a learning opportunity, whether or not the user requested persi
 
 ## 4. Common Pitfalls / Anti-Patterns (To Be Avoided by the AI)
 
-*   **Implicit Application:** Modifying Arnesto artifacts or vault content without explicit user review and approval of the proposed capture.
+*   **Implicit Application:** Persisting an unsolicited inferred capture without user validation, or expanding an authorized update beyond its scope.
 *   **Failure to Explain:** Proposing a rule change without clearly linking it back to the specific user feedback or the learning derived from the interaction.
 *   **Vague Proposals:** Not specifying which rule or which exact parts of a rule are suggested for modification, making it difficult for the user to review.
 *   **Ignoring Feedback:** Failing to initiate this learning and review cycle when relevant feedback is provided.

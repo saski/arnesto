@@ -1,6 +1,6 @@
 # Arnesto - Project Status
 
-**Last Updated**: 2026-11-26
+**Last Updated**: 2026-12-01
 **Overall Status**: 🟢 **Ready and evolving** - The core harness is operational; new clients and routing ideas remain evidence-gated experiments.
 
 This update reviews repository artifacts and documented evidence. Runtime
@@ -36,8 +36,8 @@ availability or complete unfinished acceptance tasks.
 
 - One compact universal rulebook with narrower repository and contextual rules.
 - Shared [task clarification guidance](.agents/rules/task-clarification.md) helps users refine complex, ambiguous requests through Goal, Context, Output, and Boundaries, reusing known context and asking only about material gaps. This is an instruction contract; cross-client behavior has not been evaluated.
-- All agent configuration instructions use shared `.agents` rules/skills rather than client-specific memory/configuration. Each authorized Arnesto update includes validation, atomic commits separated by purpose, push, and remote verification. Commits must be scoped, independently reviewable, verifiable, and reversible. Communication defaults to concise, natural prose; scripts, meeting support and study material use lists. Rules version 4.14, updated on 2026-11-12.
-- Shared [learning capture guidance](.agents/rules/ai-feedback-learning-loop.md) makes the active AI detect how-to guidance and directives for Arnesto, and explanations or user-endorsed opinions for the personal knowledge vault, without an explicit save request. Both routes require a concrete proposal and user validation before persistence and publication. This is an instruction contract; consistent behavior across clients has not been evaluated.
+- All agent configuration instructions use shared `.agents` rules/skills rather than client-specific memory/configuration. Each authorized Arnesto update includes validation, atomic commits separated by purpose, push, and remote verification. Commits must be scoped, independently reviewable, verifiable, and reversible. Communication defaults to concise, natural prose; scripts, meeting support and study material use lists. Rules version 4.15, updated on 2026-12-01.
+- Shared [learning capture guidance](.agents/rules/ai-feedback-learning-loop.md) makes the active AI detect how-to guidance and directives for Arnesto, and explanations or user-endorsed opinions for the personal knowledge vault, without an explicit save request. Unsolicited inferred captures require a concrete proposal and user validation; explicit scoped save/update requests already authorize their persistence and publication. This is an instruction contract; consistent behavior across clients has not been evaluated.
 - Shared [software installation storage rules](.agents/rules/software-installation.md) require installations, dependencies, caches, and build artifacts to stay outside cloud-synced folders across clients and operating systems, with destination checks before and after installation.
 - Document references include verified Drive links for mobile access and clickable local paths in Codex Desktop, as requested on 2026-10-30.
 - Shared skills and commands routed on demand instead of loaded globally.
@@ -52,9 +52,10 @@ availability or complete unfinished acceptance tasks.
 - Shared `codex-model-routing` policy for explicit Codex model, effort, Fast,
   and spending decisions, with local evidence and an initial evaluation plan;
   empirical outcome benchmarking remains pending.
-- Conditional Codex/Astra instructions cover follow-through, skill conflicts,
-  communication, delegation, and verification while retaining Terra Medium;
-  `.agents/rules/codex-astra.md` loads only for that client/model.
+- Portable follow-through, bounded delegation, and proportional verification
+  apply across clients. The old Codex/Astra file remains a compatibility pointer;
+  model-routing defaults are unchanged. The [December frontier engineering audit](docs/evaluations/frontier-engineering-audit-2026-12-01.md)
+  records scoped instruction changes and untested behavioral hypotheses.
 - Versioned templates and adapters for supported clients.
 - Stable `~/.agents` entry point with deterministic symlink validation.
 - Separate runtime ownership for credentials, sessions, databases, trust state, and mutable preferences.
