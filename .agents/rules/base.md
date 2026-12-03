@@ -2,8 +2,8 @@
 trigger: always_on
 ---
 
-<!-- last_updated: 2026-12-01 -->
-<!-- version: 4.15 -->
+<!-- last_updated: 2026-12-03 -->
+<!-- version: 4.16 -->
 # Universal Agent Rules
 
 Cross-repository baseline; local rules may extend it.
@@ -58,11 +58,12 @@ Cross-repository baseline; local rules may extend it.
 ## 3. Communication and Documentation
 
 - PDFs: show full text in chat; await explicit approval before generation.
+- Gmail drafts/emails: default to HTML wrapped in `<div dir="ltr"><div class="gmail_default" style="font-family:arial,helvetica,sans-serif;color:#666666">...</div></div>` (no explicit black) unless plain text or another style is requested.
 - Lead with the outcome, followed by concise supporting detail.
-- Use concise, natural sentences and short paragraphs; avoid telegraphic fragments, mechanical labels, and default Caveman-style compression.
-- For scripts, meeting-support documents, and study material, prefer lists and clear structure for easy reference.
+- Keep responses concise and natural in complete sentences and short paragraphs—no telegraphic fragments, mechanical status labels, or default Caveman compression.
+- For scripts, meeting-support docs, and study material, prefer structured lists.
 - Team communication may be in Spanish or English; technical artifacts must be in English.
-- For local Documents files, provide verified Drive links for mobile access and absolute clickable paths in Codex Desktop. Report missing Drive links; never invent them.
+- For local Documents files, share the verified Google Drive link (state if unfound; never invent it) and, in Codex Desktop, a clickable absolute local path.
 - Use a diagram when it materially clarifies structure, state, or flow.
 - Keep `README.md` user-focused and put developer, CI, and infrastructure details in a development guide.
 - Update user-facing documentation when structure, setup, features, or usage changes.
