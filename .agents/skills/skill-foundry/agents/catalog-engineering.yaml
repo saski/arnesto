@@ -602,6 +602,22 @@ skills:
       - xp-code-review
     notes: "Audits effective agent instruction loading and recommends the smallest reversible reduction in context and configuration duplication."
 
+  - name: cross-review
+    category: verification-testing
+    pattern: reviewer
+    owner: engineering
+    status: draft
+    review_cycle_days: 60
+    last_reviewed: "2026-12-07"
+    benchmark_after_model_update: true
+    platforms:
+      - codex
+      - gemini
+    overlap_with:
+      - xp-code-review
+      - promptfoo-evals
+    notes: "One explicitly requested review of an authorized conclusion and evidence, using signed-in agy or Codex with included quota and no fallback. See PROJECT_STATUS.md for live versus preflight evidence."
+
   # --- Developer tools ---
 
   - name: free-agent-execution

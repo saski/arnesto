@@ -1,6 +1,6 @@
 # Arnesto - Project Status
 
-**Last Updated**: 2026-12-01
+**Last Updated**: 2026-12-07
 **Overall Status**: 🟢 **Ready and evolving** - The core harness is operational; new clients and routing ideas remain evidence-gated experiments.
 
 This update reviews repository artifacts and documented evidence. Runtime
@@ -21,6 +21,7 @@ availability or complete unfinished acceptance tasks.
 | Hermes, OpenCode, and OmniRoute integration | 🟢 Ready | Operational | Provider health can change |
 | AI Studio Android workbench | 🟢 Validated edge | Health tracking build/install loop | Hosted capabilities can change |
 | Multi-entry routing contract | 🟡 In Progress | Adapter and partial entry paths implemented | Cursor entry, portable Hermes profile, attribution, and final acceptance remain |
+| Cross-model review | 🟡 In Progress | Neon answered a live, synthetic review; Astra passed the authenticated preflight | A live Astra review requires explicit billing confirmation |
 | Behavioural evaluation | 🟡 In Progress | Truthfulness cases and a [Promptfoo skill pilot on two native clients](docs/evaluations/madrid-avisos-2026-11-26.md) | More skills, realistic tasks and repeat measurements |
 | Artifact classification | ✅ Complete | README inventory reviewed on 2026-10-16 | Proposed capability gaps remain separate from implemented mechanisms |
 | Orca evaluation | 🟡 In Progress | Level-1 trial | Needs evidence from real tasks |
@@ -141,6 +142,17 @@ availability or complete unfinished acceptance tasks.
 ---
 
 ## 🚧 In Progress
+
+### Validate cross-model review
+
+[`cross-review`](.agents/skills/cross-review/SKILL.md) limits v1 to one reviewer
+response on a conclusion and evidence authorized for that reviewer. On
+2026-12-07, Antigravity's pinned Neon Medium correctly distinguished a delivered
+parcel from a second parcel still in transit. No author model was invoked.
+The signed-in Codex preflight confirmed the isolated Astra Standard/medium
+route and available included quota. No packet was sent to Astra in that
+check: native usage does not attest to automatic reload or pay-as-you-go
+settings. Automated debate and Claude are out of scope.
 
 ### Evaluate optional token-efficiency tools
 

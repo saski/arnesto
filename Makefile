@@ -47,7 +47,11 @@ SHELL_SCRIPTS := \
 
 check: test lint-shell validate-skills validate-cursor-skills validate-openspec validate-symlinks check-tracked-ignored
 
-test:
+.PHONY: test-cross-review
+test-cross-review:
+	node --test tests/cross-review*.test.mjs
+
+test: test-cross-review
 	node --test evals/promptfoo/madrid-avisos/routing.test.mjs
 	./tests/free-agent-execution-test.sh
 	./tests/opencode-free-template-test.sh
@@ -132,7 +136,7 @@ discover-saski-repos:
 # CLI install), validate-skills (sibling-repo skill symlinks), and the
 # external-skill-references test (sibling repos). Runs on a stock runner with
 # ruby, jq, python3, and git preinstalled.
-ci-check: lint-shell validate-cursor-skills
+ci-check: lint-shell validate-cursor-skills test-cross-review
 	node --test evals/promptfoo/madrid-avisos/routing.test.mjs
 	./tests/free-agent-execution-test.sh
 	./tests/opencode-free-template-test.sh

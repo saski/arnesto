@@ -25,6 +25,7 @@ Skills:
 - `xp-increase-coverage` - Use when the user asks to add high-value missing tests.
 - `xp-plan-untested-code` - Use before writing tests for a risky untested area.
 - `xp-code-review` - Use to review pending changes for tests, maintainability, and rule alignment.
+- `cross-review` - Use when the user explicitly asks for one independent review by Astra or Neon of a specific conclusion and evidence they authorize for that reviewer. Do not route ordinary review, implementation, or automated debate here.
 - `lustra` - Use for technical due diligence and code-health audits across security, dependencies, reliability, maintainability, CI, docs, and structure.
 - `pbt-pragmatic-adoption` - Use for first-wave property-based testing in suitable JS/Jest code.
 - `verification-loop` - Use for repository checks and for reporting acceptance in the target environment.
