@@ -61,16 +61,13 @@ record the remaining work. The reusable coordination mechanism is
 the [archived provisional coordinator](docs/free-worker-coordination/README.md#provisional-launcher-reference)
 is reference material.
 
-For a second opinion on a specific conclusion, ask **“Use `$cross-review` to
-review this conclusion and only the evidence below.”** The experimental
-[`cross-review` skill](.agents/skills/cross-review/SKILL.md) requests one
-read-only review. From Astra it uses `agy` signed in with Google
-(`gemini-4-neon-medium`); from Neon it uses Codex signed in with ChatGPT
-(`gpt-6.2-astra`). It shares only the conclusion and evidence you authorize
-for that reviewer. If the route is unavailable, the review stops. It does not
-switch to an API key, another model, or extra credits. The
-[project status](PROJECT_STATUS.md#validate-cross-model-review) distinguishes a
-live reviewer response from a preflight that sent no prompt.
+For a second opinion, ask **“Use `cross-review`: have Sonnet check Sol's
+conclusion using only the two observations below.”** Pick any two different
+models: Astra, Sol, Gemini Neon, Claude Sonnet, or Claude Opus. Only the
+reviewer runs. Astra and Sol use your ChatGPT sign-in; Neon, Sonnet, and Opus
+use your personal Google plan through Antigravity. No API key, paid fallback,
+or chat history is forwarded. See the [skill and CLI examples](.agents/skills/cross-review/SKILL.md)
+and [which routes have returned a live answer](PROJECT_STATUS.md#validate-cross-model-review).
 
 ## Why “Arnesto”?
 

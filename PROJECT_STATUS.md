@@ -21,7 +21,7 @@ availability or complete unfinished acceptance tasks.
 | Hermes, OpenCode, and OmniRoute integration | 🟢 Ready | Operational | Provider health can change |
 | AI Studio Android workbench | 🟢 Validated edge | Health tracking build/install loop | Hosted capabilities can change |
 | Multi-entry routing contract | 🟡 In Progress | Adapter and partial entry paths implemented | Cursor entry, portable Hermes profile, attribution, and final acceptance remain |
-| Cross-model review | 🟡 In Progress | Neon answered a live, synthetic review; Astra passed the authenticated preflight | A live Astra review requires explicit billing confirmation |
+| Cross-model review | 🟡 In Progress | Five models; live synthetic answers from Neon, Sonnet and Opus | Astra and Sol passed native preflight; live answers require billing confirmation |
 | Behavioural evaluation | 🟡 In Progress | Truthfulness cases and a [Promptfoo skill pilot on two native clients](docs/evaluations/madrid-avisos-2026-11-26.md) | More skills, realistic tasks and repeat measurements |
 | Artifact classification | ✅ Complete | README inventory reviewed on 2026-10-16 | Proposed capability gaps remain separate from implemented mechanisms |
 | Orca evaluation | 🟡 In Progress | Level-1 trial | Needs evidence from real tasks |
@@ -145,14 +145,18 @@ availability or complete unfinished acceptance tasks.
 
 ### Validate cross-model review
 
-[`cross-review`](.agents/skills/cross-review/SKILL.md) limits v1 to one reviewer
-response on a conclusion and evidence authorized for that reviewer. On
-2026-12-07, Antigravity's pinned Neon Medium correctly distinguished a delivered
-parcel from a second parcel still in transit. No author model was invoked.
-The signed-in Codex preflight confirmed the isolated Astra Standard/medium
-route and available included quota. No packet was sent to Astra in that
-check: native usage does not attest to automatic reload or pay-as-you-go
-settings. Automated debate and Claude are out of scope.
+[`cross-review`](.agents/skills/cross-review/SKILL.md) supports 20 directed
+pairs among five pinned models. Each run reviews a supplied conclusion once;
+it never invokes the author. On 2026-12-07:
+
+- **Live answers (personal Google plan):** Gemini Neon and Claude Sonnet 5.5
+  each caught a false delivery claim. Claude Opus 5.5 caught a time stated as
+  before 10:00 against a 10:07 record. Both Claude reviewers used their partner
+  quota checks rather than the Gemini quota.
+- **Preflight only (ChatGPT):** the signed-in Codex client confirmed the exact
+  Astra and Sol Standard/medium threads, isolation and available included
+  quota. No review packet was sent: Codex cannot attest that automatic reload
+  and pay-as-you-go are both disabled. Offline route previews are not live answers.
 
 ### Evaluate optional token-efficiency tools
 

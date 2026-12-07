@@ -6,11 +6,22 @@ import os, { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PassThrough, Writable } from "node:stream";
 import { test } from "node:test";
-import { reviewAstra } from "../.agents/skills/cross-review/scripts/astra.mjs";
+import { reviewCodex } from "../.agents/skills/cross-review/scripts/codex.mjs";
 
-test("Astra rejects unconfirmed billing controls before starting any process", async (t) => {
+test("Codex rejects unconfirmed billing controls before starting any process", async (t) => {
   const spawn = t.mock.method(childProcess, "spawn", () => assert.fail("unexpected Codex process"));
-  await assert.rejects(reviewAstra("authorized review packet", "/tmp"), /confirm.*automatic reload.*pay-as-you-go/i);
+  for (const model of ["gpt-6.2-sol", "gpt-6.2-astra"]) {
+    await assert.rejects(reviewCodex("authorized review packet", "/tmp", { model }), /confirm.*automatic reload.*pay-as-you-go/i);
+  }
+  assert.equal(spawn.mock.callCount(), 0);
+});
+
+test("Codex rejects aliases, other providers and unpinned IDs before starting any process", async (t) => {
+  const spawn = t.mock.method(childProcess, "spawn", () => assert.fail("unexpected Codex process"));
+  for (const model of ["sol", "claude-opus-5-5-medium", "gpt-6.2-sol-latest", undefined]) {
+    await assert.rejects(reviewCodex("authorized review packet", "/tmp", { model, noExtraUsageConfirmed: true }),
+      /unsupported reviewer.*no review sent/i);
+  }
   assert.equal(spawn.mock.callCount(), 0);
 });
 
@@ -18,9 +29,10 @@ const packet = "Authorized evidence: review this mock packet.";
 const sent = (messages) => messages.filter(({ method }) => method === "turn/start");
 
 async function fixture(t, changes = {}) {
-  const cwd = await realpath(await mkdtemp(join(tmpdir(), "astra-test-")));
+  const { model = "gpt-6.2-astra" } = changes;
+  const cwd = await realpath(await mkdtemp(join(tmpdir(), "codex-review-test-")));
   t.after(() => rmdir(cwd));
-  const profile = await realpath(await mkdtemp(join(tmpdir(), "astra-test-profile-")));
+  const profile = await realpath(await mkdtemp(join(tmpdir(), "codex-review-test-profile-")));
   const instructions = join(profile, "linked-rules.md");
   await writeFile(instructions, "Mock global instructions");
   await symlink(instructions, join(profile, "AGENTS.md"));
@@ -54,11 +66,11 @@ async function fixture(t, changes = {}) {
     } },
     "account/read": { account: { type: "chatgpt", email: "private@example.invalid", planType: "pro" }, requiresOpenaiAuth: true },
     "model/list": { data: [{
-      id: "gpt-6.2-astra", model: "gpt-6.2-astra", hidden: false,
+      id: model, model, hidden: false,
       supportedReasoningEfforts: [{ reasoningEffort: "medium", description: "Medium" }],
     }], nextCursor: null },
     "thread/start": {
-      model: "gpt-6.2-astra", modelProvider: "openai", reasoningEffort: "medium",
+      model, modelProvider: "openai", reasoningEffort: "medium",
       serviceTier: "default", approvalPolicy: "never", cwd, sandbox: { type: "readOnly", networkAccess: false },
       instructionSources: [], thread: { id: threadId, ephemeral: true, cwd, turns: [] },
     },
@@ -73,6 +85,7 @@ async function fixture(t, changes = {}) {
   const notify = (method, item) => ({ method, params: { threadId, turnId, item } });
   Object.assign(responses, changes.responses);
   if (changes.thread) Object.assign(responses["thread/start"], changes.thread);
+  Object.assign(responses["account/rateLimits/read"]?.rateLimitsByLimitId ?? {}, changes.dedicatedLimits);
 
   const spawn = t.mock.method(childProcess, "spawn", () => {
     const process = new EventEmitter();
@@ -99,8 +112,54 @@ async function fixture(t, changes = {}) {
     } });
     return process;
   });
-  return { run: () => reviewAstra(packet, cwd, { noExtraUsageConfirmed: true }), messages, spawn, verify, profile, instructions };
+  return { run: () => reviewCodex(packet, cwd, { model, noExtraUsageConfirmed: true }), messages, spawn, verify, profile, instructions };
 }
+
+test("Sol's exact model is sent in both the thread and the single Standard/medium turn", async (t) => {
+  const { run, messages } = await fixture(t, { model: "gpt-6.2-sol" });
+  assert.equal(await run(), "Final review.");
+  assert.equal(messages.find(({ method }) => method === "thread/start").params.model, "gpt-6.2-sol");
+  assert.equal(sent(messages).length, 1);
+  assert.equal(sent(messages)[0].params.model, "gpt-6.2-sol");
+  assert.equal(sent(messages)[0].params.effort, "medium");
+  assert.equal(sent(messages)[0].params.serviceTierForTurn, "default");
+});
+
+const spentWindow = { usedPercent: 100, windowDurationMins: 300, resetsAt: Math.floor(Date.now() / 1000) + 3600 };
+for (const [label, model, quotaId, limit, diagnostic] of [
+  ["the Sol family bucket is exhausted", "gpt-6.2-sol", "codex_sol", { limitId: "codex_sol", primary: spentWindow, secondary: null }, /included quota for Sol/i],
+  ["a bucket explicitly mapped to Astra is exhausted", "gpt-6.2-astra", "meter_2", {
+    limitId: "meter_2", normalModelSlug: "gpt-6.2-astra", primary: spentWindow, secondary: null,
+  }, /included quota for Astra/i],
+  ["the key and explicit model disagree", "gpt-6.2-sol", "codex_sol", {
+    limitId: "codex_sol", normalModelSlug: "gpt-6.2-astra", primary: { ...spentWindow, usedPercent: 0 }, secondary: null,
+  }, /included quota for Sol was ambiguous/i],
+  ["the map key and the bucket identifier disagree", "gpt-6.2-sol", "codex_sol", {
+    limitId: "codex", primary: { ...spentWindow, usedPercent: 0 }, secondary: null,
+  }, /included quota for Sol was ambiguous/i],
+]) {
+  test(`Codex never sends the packet when ${label}`, async (t) => {
+    const { run, messages } = await fixture(t, { model, dedicatedLimits: { [quotaId]: limit } });
+    await assert.rejects(run(), diagnostic);
+    assert.equal(sent(messages).length, 0);
+    assert.ok(!JSON.stringify(messages).includes(packet));
+  });
+}
+
+test("Sol does not use a separate Astra bucket or a substring match as Sol limits", async (t) => {
+  const { run, messages } = await fixture(t, { model: "gpt-6.2-sol", dedicatedLimits: {
+    codex_astra: { limitId: "codex_astra", primary: spentWindow, secondary: null },
+    codex_console: { limitId: "codex_console", primary: spentWindow, secondary: null },
+  } });
+  assert.equal(await run(), "Final review.");
+  assert.equal(sent(messages).length, 1);
+});
+
+test("Codex stops when the native thread selected Astra instead of requested Sol", async (t) => {
+  const { run, messages } = await fixture(t, { model: "gpt-6.2-sol", thread: { model: "gpt-6.2-astra" } });
+  await assert.rejects(run(), /isolated Sol.*route/i);
+  assert.equal(sent(messages).length, 0);
+});
 
 test("Astra returns the final review from one Standard, medium, isolated ChatGPT turn", async (t) => {
   const { run, messages, spawn, verify, profile, instructions } = await fixture(t);

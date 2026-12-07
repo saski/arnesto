@@ -616,7 +616,7 @@ skills:
     overlap_with:
       - xp-code-review
       - promptfoo-evals
-    notes: "One explicitly requested review of an authorized conclusion and evidence, using signed-in agy or Codex with included quota and no fallback. See PROJECT_STATUS.md for live versus preflight evidence."
+    notes: "One review per invocation: Astra or Sol through signed-in Codex; Neon, Claude Sonnet or Claude Opus through signed-in Antigravity. Author and reviewer are chosen independently. Included quota only; see PROJECT_STATUS.md for live versus preflight evidence."
 
   # --- Developer tools ---
 

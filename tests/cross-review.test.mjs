@@ -48,3 +48,58 @@ test('unknown routes, paid fallback flags, and a Google run with an OpenAI flag 
     assert.notEqual(run(args).status, 0);
   }
 });
+
+test('previews Sol to Claude Sonnet via the Google subscription without calling either model', () => {
+  const result = run(['--from', 'sol', '--to', 'sonnet', '--dry-run']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), {
+    status: 'not-run', author: 'Sol', reviewer: 'claude-sonnet-5-5-medium', client: 'agy',
+  });
+});
+
+test('the offline catalog and previews cover every ordered pair of distinct supported models', () => {
+  const expected = {
+    astra: ['Astra', 'gpt-6.2-astra', 'codex'], sol: ['Sol', 'gpt-6.2-sol', 'codex'],
+    neon: ['Neon', 'gemini-4-neon-medium', 'agy'], sonnet: ['Claude Sonnet 5.5', 'claude-sonnet-5-5-medium', 'agy'],
+    opus: ['Claude Opus 5.5', 'claude-opus-5-5-medium', 'agy'],
+  };
+  const list = run(['--list'], '');
+  assert.equal(list.status, 0, list.stderr);
+  const catalog = JSON.parse(list.stdout);
+  assert.equal(catalog.status, 'configured');
+  assert.deepEqual(catalog.models.map(m => m.key).sort(), Object.keys(expected).sort());
+  for (const [from, [author]] of Object.entries(expected)) for (const [to, [, reviewer, client]] of Object.entries(expected)) {
+    const r = run(['--from', from, '--to', to, '--dry-run']);
+    if (from === to) { assert.notEqual(r.status, 0); assert.match(r.stderr, /different/); continue; }
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(JSON.parse(r.stdout), { status: 'not-run', author, reviewer, client });
+  }
+});
+
+test('asks which Claude when either role is ambiguous, without echoing the packet', () => {
+  for (const [from, to] of [['sol', 'claude'], ['claude', 'neon']]) {
+    const r = run(['--from', from, '--to', to, '--dry-run']);
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /sonnet.*opus/i);
+    assert.equal(r.stdout, '');
+    assert.ok(!r.stderr.includes('parcels'));
+  }
+});
+
+test('rejects equivalent aliases, unsafe flags, and mixed author declarations', () => {
+  for (const args of [['--from', 'opus', '--to', 'claude-opus-5-5-medium'],
+    ['--from', 'sonnet', '--to', 'claude-sonnet'], ['sol-to-opus', '--to', 'sol'],
+    ['--from', 'sol', '--to', 'neon', '--to', 'opus'], ['--from', 'sol', '--to', 'opus', '--confirm-no-openai-overage']]) {
+    const r = run(args);
+    assert.notEqual(r.status, 0);
+    assert.equal(r.stdout, '');
+    assert.ok(!r.stderr.includes('parcels'));
+  }
+});
+
+test('a Claude-authored packet to Sol retains the OpenAI cost guard; no packet reaches a reviewer', () => {
+  const r = run(['--from', 'claude-opus', '--to', 'sol']);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /automatic reload/);
+  assert.equal(r.stdout, '');
+});

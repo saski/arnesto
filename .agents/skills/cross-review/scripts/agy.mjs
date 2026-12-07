@@ -4,36 +4,42 @@ import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { promisify } from 'node:util';
+import { requireReviewer } from './models.mjs';
 
 const exec = promisify(execFile);
-const model = 'gemini-4-neon-medium';
-const guard = (condition, message) => { if (!condition) throw new Error('Neon: ' + message); };
+const guard = (condition, message) => { if (!condition) throw new Error('Antigravity: ' + message); };
 const settings = JSON.stringify({
   modelProvider: '', useG1Credits: false, toolPermission: 'request-review',
   permissions: { allow: [], deny: ['command(*)', 'unsandboxed(*)', 'read_file(*)', 'write_file(*)',
     'read_url(*)', 'execute_url(*)', 'download_url(*)', 'mcp(*)'] },
 });
 
-export function checkPlan(catalog, usage) {
+export function checkPlan(catalog, usage, model) {
+  const { quota, label } = requireReviewer(model, 'agy');
   const ids = new Set(catalog.split('\n').map(line => line.trim().split(/\s+/)[0]));
   // The configurable Neon orchestrator is a personal Pro/Ultra entitlement;
   // it is checked, never invoked. Enterprise/ADC has the Carbon row instead.
-  guard(ids.has(model) && ids.has('gemini-pro-orchestrator-neon'), 'personal plan catalog not confirmed; no review sent.');
+  guard(ids.has('gemini-pro-orchestrator-neon'), 'personal plan catalog not confirmed; no review sent.');
+  guard(ids.has(model), label + ' is not in the signed-in catalog; no review sent.');
   const buckets = usage?.command?.data?.groups?.flatMap(group => group.buckets ?? []);
   guard(usage?.status === 'SUCCESS' && usage?.command?.name === 'usage' && usage?.usage?.total_tokens === 0 &&
     ['5h', 'weekly'].every(window => {
-      const matches = buckets?.filter(b => b.id === 'gemini-' + window && b.window === window);
+      const matches = buckets?.filter(b => b.id === quota + '-' + window && b.window === window);
       return matches?.length === 1 && Number.isFinite(matches[0].remaining_fraction) &&
         matches[0].remaining_fraction > 0 && matches[0].remaining_fraction <= 1;
-    }), 'included Gemini quota could not be confirmed; no review sent.');
+    }), 'included quota for ' + label + ' could not be confirmed; no review sent.');
 }
 
-export async function reviewStream(lines, cwd, submit) {
+export async function reviewStream(lines, cwd, submit, model) {
+  requireReviewer(model, 'agy');
   let session, answer, bytes = 0;
   for await (const line of lines) {
     guard((bytes += Buffer.byteLength(line)) <= 2 * 1024 * 1024, 'oversized native response; review discarded.');
     let e;
     try { e = JSON.parse(line); } catch { guard(false, 'invalid native output; review discarded.'); }
+    for (const reported of [e?.model, e?.step_update?.model, e?.result?.model]) {
+      guard(reported === undefined || reported === model, 'native client reported a different model; review discarded.');
+    }
     if (!session) {
       guard(e?.event === 'init' && typeof e.conversation_id === 'string' && e.conversation_id &&
         e.init?.model === model && e.init.cwd === cwd && !e.init.agent &&
@@ -73,7 +79,8 @@ function seatbelt(home, binary, cwd) {
     '(deny file-write* (subpath ' + q(cwd) + '))'].join('\n');
 }
 
-export async function reviewNeon(prompt, cwd) {
+export async function reviewAgy(prompt, cwd, model) {
+  requireReviewer(model, 'agy');
   guard(process.platform === 'darwin', 'the isolated native reviewer currently requires macOS.');
   guard((await readdir(cwd)).length === 0 && typeof prompt === 'string' && prompt.trim(), 'expected an empty directory and an approved packet.');
   const home = homedir();
@@ -93,7 +100,7 @@ export async function reviewNeon(prompt, cwd) {
   let catalog, quota;
   try { catalog = await metadata('models'); quota = JSON.parse(await metadata('usage', '--json')); }
   catch { guard(false, 'could not read the native model catalog or quota; no review sent.'); }
-  checkPlan(catalog, quota);
+  checkPlan(catalog, quota, model);
   const child = spawn('/usr/bin/sandbox-exec', [...args, '--model', model, '--mode', 'plan', '--disable-slash-commands',
     '--input-format', 'stream-json', '--output-format', 'stream-json'], { cwd, env, stdio: ['pipe', 'pipe', 'ignore'] });
   const lines = createInterface({ input: child.stdout, crlfDelay: Infinity });
@@ -104,7 +111,7 @@ export async function reviewNeon(prompt, cwd) {
   child.stdin.on('error', () => child.kill('SIGKILL'));
   const timer = setTimeout(() => child.kill('SIGKILL'), 90_000);
   try {
-    const answer = await reviewStream(lines, cwd, () => child.stdin.end(JSON.stringify({ event: 'user', message: { content: prompt } }) + '\n'));
+    const answer = await reviewStream(lines, cwd, () => child.stdin.end(JSON.stringify({ event: 'user', message: { content: prompt } }) + '\n'), model);
     guard(await done, 'native process did not complete successfully; no retry.');
     return answer;
   } finally { clearTimeout(timer); lines.close(); child.kill('SIGKILL'); }
