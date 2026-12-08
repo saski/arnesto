@@ -22,6 +22,7 @@ publication; ask only about unresolved scope, endorsement, or destination.
 - Arnesto checkout (current path): `/Users/saski/Code/arnesto`
 - Personal vault: `/Users/saski/Code/personal-knowledge-vault`
 - Vault content root: `/Users/saski/Code/personal-knowledge-vault/vault`
+- Emergence work knowledge base (non-git semantic notes): `/Users/saski/Documents/Emergence` (code lives separately under `/Users/saski/Code/Emergence`)
 
 ## First Files To Read
 
@@ -52,6 +53,7 @@ Do not read the whole vault unless the user explicitly asks for a full audit.
 | Raw imports, unprocessed conversations, temporary captures | `personal-knowledge-vault/vault/inbox/` |
 | Source provenance and promotion decisions | `personal-knowledge-vault/vault/_meta/source-manifest.md` and `vault/_meta/promotion-policy.md` |
 | Vault schema, conventions, and maintenance policy | `personal-knowledge-vault/vault/_meta/` |
+| Emergence work knowledge, audits, decisions, and operating notes | `/Users/saski/Documents/Emergence/` following its `AGENTS.md` and `README.md` semantic index (keep code repositories in `/Users/saski/Code/Emergence/`) |
 
 ## Persistence Rules
 
