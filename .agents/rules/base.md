@@ -50,10 +50,10 @@ Cross-repository baseline; local rules may extend it.
 ## 2. Contextual Rule Loading
 
 - Before installations, dependency downloads, or builds, follow `~/.agents/rules/software-installation.md`; keep installation artifacts outside cloud-synced folders.
-- When the task changes Python source or packaging, read `~/.agents/rules/python-project.md`.
-- When the task changes a `Makefile` or relies on its targets, read `~/.agents/rules/makefile-project.md`.
-- When the task changes React or TSX source, read `~/.agents/rules/react-best-practices.md`.
-- Contextual rules extend this baseline. Missing contextual files are optional unless a repository says otherwise.
+- Python source/packaging changes: read `~/.agents/rules/python-project.md`.
+- `Makefile` changes or targets: read `~/.agents/rules/makefile-project.md`.
+- React/TSX changes: read `~/.agents/rules/react-best-practices.md`.
+- Contextual rules extend this baseline; missing files are optional unless a repo requires them.
 
 ## 3. Communication and Documentation
 
@@ -65,7 +65,7 @@ Cross-repository baseline; local rules may extend it.
 - Team communication may be in Spanish or English; technical artifacts must be in English.
 - For local Documents files, share the verified Google Drive link (state if unfound; never invent it) and, in Codex Desktop, a clickable absolute local path.
 - Use a diagram when it materially clarifies structure, state, or flow.
-- Keep `README.md` user-focused and put developer, CI, and infrastructure details in a development guide.
+- Keep `README.md` user-focused; move developer, CI, and infra details to a development guide.
 - Update user-facing documentation when structure, setup, features, or usage changes.
 
 ## 4. Skills and Explicit Routing
@@ -78,18 +78,18 @@ Cross-repository baseline; local rules may extend it.
 
 ### Learning and Personal Knowledge
 
-- The active AI must detect learning proactively: how-to guidance and directives belong in Arnesto; explanations and user-endorsed opinions belong in the personal knowledge vault. No explicit save request is needed.
+- Detect learning proactively without waiting for a save request: directives/how-tos go to Arnesto; explanations/endorsed opinions go to the personal knowledge vault.
 - Follow `~/.agents/rules/ai-feedback-learning-loop.md`: validate inferred captures; execute explicit scoped updates without repeating authorization.
 - Use `personal-knowledge-routing` for capture and retrieval; load only the vault guide, relevant maps, and target files.
 
 ### GitHub SSH
 
-- Use the `saski` GitHub account and the SSH host alias `git@github.com-saski:` for GitHub SSH operations in this environment; never use bare `git@github.com:`.
-- Before changing remotes or troubleshooting GitHub authentication, load and follow `~/.agents/skills/github-host-alias/SKILL.md`.
+- Use `git@github.com-saski:` (`saski` account) for GitHub SSH; never bare `git@github.com:`.
+- Load `~/.agents/skills/github-host-alias/SKILL.md` before changing remotes or fixing GitHub auth.
 
 ### Documentation Lookup
 
-- For current library, framework, SDK, API, CLI, or cloud-service documentation, load and follow `~/.agents/skills/documentation-lookup/SKILL.md`.
+- For current library/framework/SDK/API/CLI/cloud docs, load `~/.agents/skills/documentation-lookup/SKILL.md`.
 
 ## 5. Shell Tooling
 
