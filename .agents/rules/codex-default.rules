@@ -27,3 +27,35 @@ prefix_rule(pattern=["curl", "-sS", "--max-time", "30", "-X", "POST", "http://lo
 prefix_rule(pattern=["npm", "view", "omniroute"], decision="allow")
 prefix_rule(pattern=["curl", "-L", "--max-time", "20", "--fail", "-o", "/private/tmp/edreams-glassdoor-ip2.html", "-w", "%{http_code}\\n", "https://www.glassdoor.es/Entrevista/eDreams-ODIGEO-Software-Engineer-Preguntas-de-entrevista-EI_IE12822.0,14_KO15,32_IP2.htm"], decision="allow")
 prefix_rule(pattern=["npx", "--yes", "ctx7@latest", "docs", "/vitest-dev/vitest", "Use @vitest-environment jsdom per test file and vi.spyOn Math.random mockReturnValueOnce with vi.restoreAllMocks"], decision="allow")
+
+# gh api: same criterion as Claude Code (read allowed, writes prompt, destructive forbidden).
+# Prefix matching only sees the method when it comes right after `gh api`.
+GH = [["gh"], ["rtk", "gh"]]
+for p in GH:
+    prefix_rule(
+        pattern=p + ["api", ["-X", "--method"], ["GET", "get"]],
+        decision="allow",
+        match=[p + ["api", "-X", "GET", "repos/o/r/pulls"]],
+        not_match=[p + ["api", "-X", "POST", "repos/o/r/issues"]],
+    )
+    prefix_rule(pattern=p + ["api", ["-XGET", "-Xget", "--method=GET", "--method=get"]], decision="allow")
+    prefix_rule(
+        pattern=p + ["api", ["-X", "--method"], ["POST", "PATCH", "PUT", "post", "patch", "put"]],
+        decision="prompt",
+        justification="gh api write: confirm before changing GitHub state",
+    )
+    prefix_rule(
+        pattern=p + ["api", ["-XPOST", "-XPATCH", "-XPUT", "-Xpost", "-Xpatch", "-Xput", "--method=POST", "--method=PATCH", "--method=PUT", "--method=post", "--method=patch", "--method=put"]],
+        decision="prompt",
+        justification="gh api write: confirm before changing GitHub state",
+    )
+    prefix_rule(
+        pattern=p + ["api", ["-X", "--method"], ["DELETE", "delete"]],
+        decision="forbidden",
+        justification="gh api DELETE is destructive, like git push --force",
+    )
+    prefix_rule(
+        pattern=p + ["api", ["-XDELETE", "-Xdelete", "--method=DELETE", "--method=delete"]],
+        decision="forbidden",
+        justification="gh api DELETE is destructive, like git push --force",
+    )
