@@ -43,6 +43,7 @@ SHELL_SCRIPTS := \
 	tests/truthfulness-eval-contract-test.sh \
 	tests/hermes-gateway-config-watch-test.sh \
 	tests/hermes-update-safe-test.sh \
+	tests/gh-api-guard-test.sh \
 	hooks/pre-commit
 
 check: test lint-shell validate-skills validate-cursor-skills validate-openspec validate-symlinks check-tracked-ignored
@@ -73,6 +74,7 @@ test: test-cross-review
 	./tests/source-command-bug-fixing-agent-test.sh
 	./tests/hermes-routing-template-test.sh
 	./tests/universal-agent-rules-test.sh
+	./tests/gh-api-guard-test.sh
 	./tests/truthfulness-eval-contract-test.sh
 	./tests/hermes-gateway-config-watch-test.sh
 	./tests/hermes-update-safe-test.sh
