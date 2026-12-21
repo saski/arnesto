@@ -33,3 +33,9 @@
 .claude/projects/
 .claude/sessions/
 .obsidian/
+
+# Orca installs and updates its bundled skills here (`orca skills install/update`)
+# and records them in .orca-skill-digests; Arnesto does not version them.
+.agents/.orca-skill-digests/
+.agents/skills/orca-*/
+.agents/skills/orchestration/

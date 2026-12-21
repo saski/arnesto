@@ -70,9 +70,14 @@ if [[ -s "$invalid_frontmatter_file" ]]; then
     failed=1
 fi
 
+# Orca installs and updates its bundled skills in .agents/skills and records
+# each one in .agents/.orca-skill-digests; Arnesto does not own or version them.
+ORCA_DIGESTS_DIR="$REPO_DIR/.agents/.orca-skill-digests"
+
 while IFS= read -r path; do
-    if [[ -f "$path/SKILL.md" ]]; then
-        basename "$path"
+    name="$(basename "$path")"
+    if [[ -f "$path/SKILL.md" && ! -d "$ORCA_DIGESTS_DIR/$name" ]]; then
+        printf '%s\n' "$name"
     fi
 done < <(find "$SKILLS_DIR" -maxdepth 1 -mindepth 1 \( -type d -o -type l \) | sort) > "$skill_names_file"
 

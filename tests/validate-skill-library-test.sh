@@ -375,6 +375,36 @@ EOF
     assert_contains "$output" "rogue-skill"
 }
 
+test_skips_orca_managed_skill() {
+    local fixture_dir
+    fixture_dir="$(mktemp -d)"
+    _CLEANUP_DIRS+=("$fixture_dir")
+
+    create_local_skill_fixture "$fixture_dir" "tracked-skill" "yes" "yes"
+    mkdir -p "$fixture_dir/.agents/skills/orca-cli" "$fixture_dir/.agents/.orca-skill-digests/orca-cli"
+    cat > "$fixture_dir/.agents/skills/orca-cli/SKILL.md" <<'EOF'
+---
+name: orca-cli
+description: Example
+---
+EOF
+
+    git -C "$fixture_dir" init -q
+    git -C "$fixture_dir" add .agents/skills/tracked-skill .agents/docs .agents/skills/skill-foundry
+
+    local output
+    set +e
+    output="$("$VALIDATOR" "$fixture_dir" 2>&1)"
+    local exit_code=$?
+    set -e
+
+    if [[ $exit_code -ne 0 ]]; then
+        echo "expected validator to skip a skill that Orca installs and updates" >&2
+        echo "$output" >&2
+        exit 1
+    fi
+}
+
 test_detects_broken_skill_symlink
 test_detects_missing_catalog_entry
 test_detects_missing_routing_entry
@@ -385,3 +415,4 @@ test_validates_utf8_frontmatter_under_ascii_locale
 test_detects_stale_index_entry
 test_detects_stale_catalog_entry
 test_detects_untracked_skill_dir
+test_skips_orca_managed_skill
