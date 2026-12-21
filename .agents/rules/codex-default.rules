@@ -59,3 +59,22 @@ for p in GH:
         decision="forbidden",
         justification="gh api DELETE is destructive, like git push --force",
     )
+
+# git push: same criterion as Claude Code. Every push prompts (this overrides
+# the broad `rtk git` allow because the strictest decision wins), and a force
+# flag right after `push` is forbidden. Prefix matching cannot see a force flag
+# placed later, so those pushes still prompt.
+for p in [["git"], ["rtk", "git"]]:
+    prefix_rule(
+        pattern=p + ["push"],
+        decision="prompt",
+        justification="git push changes the remote: confirm first",
+        match=[p + ["push", "origin", "main"]],
+    )
+    prefix_rule(
+        pattern=p + ["push", ["--force", "-f", "--force-with-lease", "--force-if-includes"]],
+        decision="forbidden",
+        justification="git push --force can destroy remote history",
+        match=[p + ["push", "--force", "origin", "main"]],
+        not_match=[p + ["push", "origin", "main"]],
+    )
