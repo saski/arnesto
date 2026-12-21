@@ -6,14 +6,15 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-HOOK="$REPO_DIR/.claude/hooks/gh-api-guard.py"
+HOOK="$REPO_DIR/.agents/hooks/gh-api-guard.py"
 FAILURES=0
 
 decision_for() {
     local command="$1"
+    shift
     local input output
     input="$(jq -n --arg cmd "$command" '{hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: {command: $cmd}}')"
-    output="$(printf '%s' "$input" | python3 "$HOOK")"
+    output="$(printf '%s' "$input" | python3 "$HOOK" "$@")"
     if [[ -z "$output" ]]; then
         printf 'none'
     else
@@ -24,8 +25,9 @@ decision_for() {
 expect() {
     local expected="$1"
     local command="$2"
+    shift 2
     local actual
-    actual="$(decision_for "$command")"
+    actual="$(decision_for "$command" "$@")"
     if [[ "$actual" != "$expected" ]]; then
         echo "FAIL: expected $expected, got $actual for: $command" >&2
         FAILURES=$((FAILURES + 1))
@@ -71,6 +73,18 @@ expect none 'echo gh api -X DELETE repos/o/r'
 
 # Unparseable input with gh api asks instead of guessing.
 expect ask "gh api repos/o/r -f title='unterminated"
+
+# Codex mode: Codex PreToolUse hooks only honor deny, so the guard only denies.
+# It closes what Codex prefix rules cannot see: destructive flags placed later.
+expect deny 'gh api repos/o/r -X DELETE' --codex
+expect deny 'gh api repos/o/r/git/refs/heads/main -X PATCH -F force=true' --codex
+expect deny 'git push origin main --force' --codex
+expect deny 'rtk git push origin main -f' --codex
+expect deny 'git status && git push origin --force-with-lease=main:abc' --codex
+expect none 'gh api repos/o/r' --codex
+expect none 'gh api -X POST repos/o/r/issues' --codex
+expect none 'git push origin main' --codex
+expect none 'echo git push --force' --codex
 
 if [[ "$FAILURES" -gt 0 ]]; then
     echo "$FAILURES gh api guard case(s) failed" >&2

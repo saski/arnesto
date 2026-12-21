@@ -7,6 +7,10 @@
           {
             "type": "command",
             "command": "bash \"$HOME/.codex/hooks/rtk-rewrite.sh\""
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.codex/hooks/gh-api-guard.py\" --codex"
           }
         ]
       }

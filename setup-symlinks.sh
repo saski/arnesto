@@ -318,6 +318,7 @@ setup_symlinks() {
     install_template_file "$CODEX_CONFIG_TEMPLATE" "$HOME/.codex/config.toml"
     install_template_file "$CODEX_HOOKS_TEMPLATE" "$HOME/.codex/hooks.json"
     ln -sfn "$REPO_DIR/.agents/hooks/rtk-rewrite.sh" "$HOME/.codex/hooks/rtk-rewrite.sh"
+    ln -sfn "$REPO_DIR/.agents/hooks/gh-api-guard.py" "$HOME/.codex/hooks/gh-api-guard.py"
     ln -sfn "$REPO_DIR/.agents/rules/codex-default.rules" "$HOME/.codex/rules/default.rules"
     ln -sfn "$REPO_DIR/.agents/rules/base.md" "$HOME/.codex/AGENTS.md"
 
