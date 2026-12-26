@@ -2,8 +2,8 @@
 trigger: always_on
 ---
 
-<!-- last_updated: 2026-12-03 -->
-<!-- version: 4.16 -->
+<!-- last_updated: 2026-12-26 -->
+<!-- version: 4.17 -->
 # Universal Agent Rules
 
 Cross-repository baseline; local rules may extend it.
@@ -64,6 +64,7 @@ Cross-repository baseline; local rules may extend it.
 - For scripts, meeting-support docs, and study material, prefer structured lists.
 - Team communication may be in Spanish or English; technical artifacts must be in English.
 - For local Documents files, share the verified Google Drive link (state if unfound; never invent it) and, in Codex Desktop, a clickable absolute local path.
+- Always link each GitHub issue reference directly to its issue page, including in drafts. Use the full URL in plain text.
 - Use a diagram when it materially clarifies structure, state, or flow.
 - Keep `README.md` user-focused; move developer, CI, and infra details to a development guide.
 - Update user-facing documentation when structure, setup, features, or usage changes.
