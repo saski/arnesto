@@ -200,8 +200,14 @@
       "sourceType": "github",
       "sourceCommit": "1e7795cc6f457f44f3a452a5ed20158244f8fec5",
       "sourcePath": "output_skills/practices/refactoring",
-      "computedHash": "c128cff9fc0f7f9674ed590f5735434510ef3c9a3fb7874e05496a2623670e97",
-      "syncedAt": "2026-05-27T10:40:49Z"
+      "computedHash": "c5f533bb50860067b115dee3384f8d793f75cd6698a7ad4a74f1ec8ef3bd4fc6",
+      "syncedAt": "2026-05-27T10:40:49Z",
+      "adapted": true,
+      "localReview": {
+        "date": "2026-12-28",
+        "disposition": "local-adaptation",
+        "note": "Removes proactive self-activation from the description; current models follow it literally and it conflicts with the base rule against speculative cleanup. Body unchanged."
+      }
     },
     "refactoring-team": {
       "source": "saski/skill-factory",
@@ -216,8 +222,14 @@
       "sourceType": "github",
       "sourceCommit": "1e7795cc6f457f44f3a452a5ed20158244f8fec5",
       "sourcePath": "output_skills/practices/refinement-loop",
-      "computedHash": "b0cd1974458bcfb07affc8b2ee05c4c24d37b76663e24fd2ef1233c8fd777c91",
-      "syncedAt": "2026-05-27T10:40:49Z"
+      "computedHash": "b622b2ae25c80adcab0f22a1d7c990636c89f8251455320b72f4ca5c51ba624a",
+      "syncedAt": "2026-05-27T10:40:49Z",
+      "adapted": true,
+      "localReview": {
+        "date": "2026-12-28",
+        "disposition": "local-adaptation",
+        "note": "Removes proactive self-activation from the description; current models follow it literally and it conflicts with the base rule against speculative cleanup. Body unchanged."
+      }
     },
     "strategy-kernel": {
       "source": "saski/skill-factory",

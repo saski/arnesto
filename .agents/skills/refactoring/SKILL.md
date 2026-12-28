@@ -1,6 +1,6 @@
 ---
 name: refactoring
-description: Refactoring process. Invoke immediately when user or document mentions refactoring, or proactively when code gets too complex or messy.
+description: Refactoring process. Use when the user or a document asks for refactoring.
 ---
 
 # Refactoring Production Code
