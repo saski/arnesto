@@ -343,8 +343,8 @@ skills:
       - cursor
     overlap_with:
       - refactoring
-      - small-safe-steps
-    notes: "Dependency graph for large refactorings. small-safe-steps provides the expand-contract pattern for risky changes."
+      - micro-steps-coach
+    notes: "Dependency graph for large refactorings. micro-steps-coach provides the expand-contract pattern for risky changes."
 
   - name: code-simplifier
     category: workflow-automation
@@ -364,22 +364,6 @@ skills:
 
   # --- Work-splitting skills ---
 
-  - name: small-safe-steps
-    category: workflow-automation
-    pattern: pipeline
-    owner: engineering
-    status: active
-    review_cycle_days: 90
-    benchmark_after_model_update: true
-    platforms:
-      - claude
-      - codex
-      - cursor
-    overlap_with:
-      - hamburger-method
-      - story-splitting
-    notes: "1-3h implementation steps with expand-contract for risky changes. story-splitting breaks stories first; hamburger-method picks vertical slices; small-safe-steps plans execution."
-
   - name: micro-steps-coach
     category: workflow-automation
     pattern: pipeline
@@ -392,7 +376,6 @@ skills:
       - codex
       - cursor
     overlap_with:
-      - small-safe-steps
       - hamburger-method
       - story-splitting
     notes: "1-3h safe execution steps from augmented-lean-delivery. story-splitting and hamburger-method choose slices; micro-steps-coach plans execution."
@@ -410,8 +393,8 @@ skills:
       - cursor
     overlap_with:
       - story-splitting
-      - small-safe-steps
-    notes: "Vertical slicing with 4-5 options per layer. story-splitting uses heuristics to split stories; small-safe-steps plans 1-3h execution steps."
+      - micro-steps-coach
+    notes: "Vertical slicing with 4-5 options per layer. story-splitting uses heuristics to split stories; micro-steps-coach plans 1-3h execution steps."
 
   - name: story-splitting
     category: workflow-automation
@@ -426,8 +409,8 @@ skills:
       - cursor
     overlap_with:
       - hamburger-method
-      - small-safe-steps
-    notes: "Detects too-large stories and suggests splits. hamburger-method provides vertical slicing; small-safe-steps provides implementation step planning."
+      - micro-steps-coach
+    notes: "Detects too-large stories and suggests splits. hamburger-method provides vertical slicing; micro-steps-coach provides implementation step planning."
 
   # --- Design skills ---
 
@@ -758,24 +741,8 @@ skills:
       - claude
       - codex
       - cursor
-    overlap_with:
-      - find-docs
-    notes: "Canonical Context7 route: prefers MCP tools and falls back to the CLI when MCP is unavailable. find-docs remains the CLI-specific variant."
-
-  - name: find-docs
-    category: tool-reference
-    pattern: tool-wrapper
-    owner: engineering
-    status: active
-    review_cycle_days: 90
-    benchmark_after_model_update: true
-    platforms:
-      - claude
-      - codex
-      - cursor
-    overlap_with:
-      - documentation-lookup
-    notes: "CLI-specific Context7 workflow. documentation-lookup is the canonical cross-harness route and may fall back to this transport."
+    overlap_with: []
+    notes: "Canonical Context7 route: prefers MCP tools and falls back to the CLI when MCP is unavailable."
 
   - name: obsidian-cli
     category: tool-reference
@@ -978,8 +945,8 @@ skills:
       - fic-create-plan
       - fic-implement-plan
       - planning-with-files
-      - small-safe-steps
-    notes: "Spec-driven development workflow for OpenSpec and OPSX artifacts, including the shared docs/thoughts-first installer. FIC skills are repo-native planning flows; planning-with-files is generic persistent planning; small-safe-steps guides risky execution slices."
+      - micro-steps-coach
+    notes: "Spec-driven development workflow for OpenSpec and OPSX artifacts, including the shared docs/thoughts-first installer. FIC skills are repo-native planning flows; planning-with-files is generic persistent planning; micro-steps-coach guides risky execution slices."
 
   - name: fic-create-plan
     category: workflow-automation
@@ -1281,22 +1248,6 @@ skills:
       - to-issues
       - to-prd
     notes: "Scaffolds per-repo issue tracker, triage-label, and domain-doc configuration for the Matt Pocock engineering skills."
-
-  - name: write-a-skill
-    category: skill-governance
-    pattern: generator
-    owner: engineering
-    status: active
-    review_cycle_days: 90
-    benchmark_after_model_update: true
-    platforms:
-      - claude
-      - codex
-      - cursor
-    overlap_with:
-      - skill-creator
-      - skill-foundry
-    notes: "Creates portable agent skills with progressive disclosure and bundled resources. skill-creator and skill-foundry are the local governance-oriented variants."
 
   - name: zoom-out
     category: data-analysis

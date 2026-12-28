@@ -8,21 +8,6 @@ source:
   source_type: github
 
 skills:
-  - name: ab-test-designer
-    category: verification-testing
-    pattern: generator
-    owner: product
-    status: active
-    review_cycle_days: 90
-    benchmark_after_model_update: true
-    platforms:
-      - claude
-      - codex
-      - cursor
-    overlap_with:
-      - trustworthy-experiments
-    notes: "Experiment design narrative; prefer trustworthy-experiments for statistical rigor and guardrails."
-
   - name: design-sprint
     category: workflow-automation
     pattern: pipeline
@@ -350,7 +335,6 @@ skills:
       - cursor
     overlap_with:
       - trustworthy-experiments
-      - ab-test-designer
       - llm-council
     notes: "Decisions under uncertainty; complements experiment interpretation."
 
@@ -397,8 +381,7 @@ skills:
       - claude
       - codex
       - cursor
-    overlap_with:
-      - ab-test-designer
+    overlap_with: []
     notes: "Kohavi-style trustworthy online experiments; prefer for stats and false-positive control."
 
   - name: user-feedback-synthesizer

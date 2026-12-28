@@ -16,7 +16,7 @@ Imported and local sources land in the same tree:
 - **TypeSafe AI skill** — copied from `typesafe-ai/skills` (integrity: repo-root `skills-lock.json`; governance: [.agents/skills/skill-foundry/agents/catalog-engineering.yaml](../skills/skill-foundry/agents/catalog-engineering.yaml))
 - **Ponytail adaptation** — scoped reuse-first workflow adapted from `DietrichGebert/ponytail`, with MIT notice, pinned source, and local file hashes in `skills-lock.json`
 - **Writing skills** — on-demand wrappers for `conorbronsdon/avoid-ai-writing` and `blader/humanizer`, with unchanged pinned upstream resources, MIT notices, a portable ES/EN profile, and source/file hashes in `skills-lock.json`
-- **Additional shared imports** — [Anthropic Skill Creator](../upstreams/anthropic-skills/components.lock.json), [Obsidian CLI](../upstreams/obsidian-skills/source.json), [Planning with Files](../upstreams/planning-with-files/source.json) and [Upstash Context7](../upstreams/context7/provenance.md) have individual source records.
+- **Additional shared imports** — [Anthropic Skill Creator](../upstreams/anthropic-skills/components.lock.json), [Obsidian CLI](../upstreams/obsidian-skills/source.json) and [Planning with Files](../upstreams/planning-with-files/source.json) have individual source records.
 - **Native and local skills** — authored, maintained, or locally installed into this repository
 
 ## Local sibling skill references
@@ -42,7 +42,6 @@ Imported and local sources land in the same tree:
 | approval-tests | testing | Writes approval tests (snapshot/golden master testing) for Python, JavaScript/TypeScript, or Java. Use when verifying complex output, characterization testing legacy code, testing combinations, or working with .approved/.received files. |
 | thinkies | practices | Applies Kent Beck's Thinkies—pattern-based thinking habits that generate ideas. Use when stuck, exploring alternatives, or reframing decisions. |
 | thin-wrappers | practices | Encapsulates infrastructure SDKs behind minimal domain-aligned interfaces. Use when accessing any external infrastructure to keep SDK usage contained, testing simple, and changes easy. |
-| small-safe-steps | practices | Small Safe Steps (S3): breaks work into 1-3h increments with zero downtime. Use when asking "how do I implement/migrate/refactor", "what steps to do X", "plan safe migration", or handling risky DB/API changes. Applies expand-contract pattern for migrations, refactorings, schema changes. |
 | refinement-loop | practices | Iterative refinement through multiple passes. Use when the user asks to 'meditate on', 'distill', 'refine', or 'iterate on' something, or proactively when a problem benefits from multiple passes rather than a single attempt. |
 | refactoring | practices | Structured refactoring process with prep, main refactoring, final evaluation, and summary phases. Use when asked to "refactor", "clean up code", "improve readability", or proactively when code gets too complex or messy. For XP simple-design refactoring with ROI prioritization use xp-simple-design-refactor; for safe large-scale refactoring use xp-mikado-method. |
 | code-simplifier | practices | Simplifies and refines code for clarity, readability, and maintainability. Reduces complexity without changing behavior. Use when simplifying, cleaning up, or reducing complexity in code. |
@@ -69,7 +68,6 @@ Imported and local sources land in the same tree:
 
 | Skill | Category | Purpose |
 |-------|----------|---------|
-| ab-test-designer | product-management | Design robust A/B test experiments. Use when testing a new feature, validating a hypothesis, or optimizing conversion rates. |
 | design-sprint | product-management | Use when asked to "run a design sprint", "5-day sprint", "prototype in a week", "test ideas before building", or "Jake Knapp sprint". Helps teams go from problem to tested prototype in five days. The Design Sprint framework (created by Jake Knapp at Google Ventures) compresses months of work into one focused week. |
 | feature-prioritization-assistant | product-management | Calculate RICE scores and prioritize features systematically. Use when building your product roadmap and need to make data-driven prioritization decisions. |
 | growth-loops | product-management | Use when asked to "growth loops", "build a growth engine", "design a viral loop", "create a content loop", "move beyond paid acquisition", or "why isn't growth compounding". Helps design self-reinforcing growth systems where output becomes input. The Growth Loops framework (from Brian Balfour / Reforge and Elena Verna) shifts thinking from linear funnels to compounding loops. |
@@ -120,7 +118,6 @@ RTK is already part of shell routing; Caveman remains in the Matt Pocock pack.
 | to-issues | engineering | Break a plan, spec, or PRD into independently grabbable issue-tracker tickets using tracer-bullet vertical slices. |
 | to-prd | engineering | Turn the current conversation context into a PRD and publish it to the project issue tracker. |
 | triage | engineering | Triage issues through a role-driven state machine. Use for incoming bugs, feature requests, issue workflow, and AFK-agent readiness. |
-| write-a-skill | productivity | Create new agent skills with proper structure, progressive disclosure, and bundled resources. |
 | zoom-out | engineering | Ask the agent to zoom out and provide broader module/caller context using project domain language. |
 
 ## TypeSafe AI (external copy)
@@ -156,7 +153,6 @@ Usage, selection criteria and language limits: [writing skills](../../docs/writi
 | fic-validate-plan | workflow | Validate that an implementation plan was executed correctly. Use when the user asks to verify completion, compare code changes to a plan, or produce a validation report. |
 | project-status-maintenance | documentation | Create or update PROJECT_STATUS.md at the repo root using the canonical structure (Executive Summary, Completed Components, In Progress, Next Steps, Known Issues, Notes). |
 | source-command-bug-fixing-agent | engineering | Investigate and fix company-environment bugs using available tickets, internal documentation, private repositories, ownership data, and production evidence while preserving corporate access and mutation boundaries. |
-| find-docs | developer-tools | Retrieves up-to-date documentation, API references, and code examples for developer technologies using the Context7 CLI. Use for library, framework, SDK, API, CLI tool, or cloud service questions. |
 | documentation-lookup | developer-tools | Use current library and framework docs through Context7, preferring MCP tools with the CLI as a fallback. Activates for setup questions, API references, code examples, or named frameworks such as React, Next.js, or Prisma. |
 | verification-loop | workflow | Verify work using the repository’s checks and report local and target-environment results separately. |
 | strategic-compact | workflow | Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. |

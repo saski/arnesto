@@ -1,13 +1,6 @@
 {
   "version": 1,
   "skills": {
-    "ab-test-designer": {
-      "source": "pmprompt/claude-plugin-product-management",
-      "sourceType": "github",
-      "computedHash": "7defa2bc0d79853bacf7dec85e8073c0672f05ab3d34088995b19f579a549bda",
-      "sourceCommit": "9b9a4929de8ce23617719402b43fe3e75be23c02",
-      "skillPath": "skills/ab-test-designer/SKILL.md"
-    },
     "caveman": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -333,18 +326,6 @@
       "computedHash": "99ce4114c30598c6d16dfe6f1a7b56c5ebbf22099080d229c1263d20ad7734e3",
       "sourceCommit": "9b9a4929de8ce23617719402b43fe3e75be23c02",
       "skillPath": "skills/working-backwards/SKILL.md"
-    },
-    "write-a-skill": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/write-a-skill/SKILL.md",
-      "computedHash": "b44d8aab2ead83c716e01af4c9a24ccc4575ce70ad58ec4f1749fb88c9cc82ba",
-      "sourceCommit": "f71bb975bfae2dc0d31c529c7dd4a8479ecc3748",
-      "upstreamReview": {
-        "sourceCommit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
-        "disposition": "retain-historical",
-        "note": "Upstream no longer ships this package."
-      }
     },
     "zoom-out": {
       "source": "mattpocock/skills",

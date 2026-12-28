@@ -39,7 +39,6 @@ Use when the user wants to break down work, plan an implementation, migrate safe
 
 Skills:
 
-- `small-safe-steps` - Use for risky implementation, migrations, refactors, and 1-3 hour increments.
 - `micro-steps-coach` - Use after deciding what to build to turn work into 1-3 hour safe implementation steps.
 - `story-splitting` - Use when requirements are too large or contain linguistic split signals.
 - `hamburger-method` - Use to build vertical slices across product, UI, domain, and infrastructure layers.
@@ -103,7 +102,6 @@ Skills:
 - `source-command-bug-fixing-agent` - Use for company-environment bug investigations that combine tickets, internal documentation, private repositories, ownership, and production evidence.
 - `fic-research` - Use to investigate the existing codebase and capture findings without proposing changes.
 - `codegraph` - Use an optional local index for repeated symbol, caller, and impact exploration. Prefer ordinary search for simple lookups and validate returned locations against source.
-- `find-docs` - Use for current library, framework, SDK, API, CLI tool, or cloud service documentation via the Context7 CLI.
 - `documentation-lookup` - Canonical current-docs route; prefer Context7 MCP tools and fall back to the CLI when MCP is unavailable.
 - `corporate-aws-cli` - Use for AWS CLI work in federated corporate accounts and account-region validation.
 - `thinking-in-bets` - Use when decisions must be made under uncertainty.
@@ -145,7 +143,6 @@ Skills:
 - `codex-model-routing` - Use for Codex/OpenAI model selection (Astra, Sol, Terra, Luna), effort (Light/Low, Medium, High, Extra High/xhigh, Max, Ultra), consumption/spending reviews, or Fast decisions. Do not route ordinary coding without such a request or other-provider model selection here; preserve their existing criteria.
 - `skill-foundry` - Use to organize, evaluate, benchmark, and improve a skill library.
 - `skill-creator` - Use to create, edit, benchmark, and tune Agent Skills and evals.
-- `write-a-skill` - Use to create portable agent skills with proper structure.
 - `find-skills` - Use to discover installable external skills.
 - `ai-patterns` - Use for augmented coding patterns, anti-patterns, and steering techniques.
 - `ai-coding-interview` - Use for guided or timed AI-assisted backend coding interview practice with a visible numbered plan, bounded vertical slices, and rubric-based scoring.
@@ -190,7 +187,6 @@ Skills:
 - `hierarchy-of-marketplaces` - Use for two-sided marketplace sequencing, liquidity, and dominance.
 - `hooked-model` - Use for habit-forming product loops.
 - `pmf-survey` - Use for product-market fit measurement and improvement.
-- `ab-test-designer` - Use to design robust A/B tests for features and conversion.
 - `trustworthy-experiments` - Use to design, run, and interpret controlled experiments correctly.
 - `user-feedback-synthesizer` - Use to synthesize qualitative feedback across sources.
 

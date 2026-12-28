@@ -219,19 +219,6 @@
       "computedHash": "b0cd1974458bcfb07affc8b2ee05c4c24d37b76663e24fd2ef1233c8fd777c91",
       "syncedAt": "2026-05-27T10:40:49Z"
     },
-    "small-safe-steps": {
-      "source": "saski/skill-factory",
-      "sourceType": "github",
-      "sourceCommit": "1e7795cc6f457f44f3a452a5ed20158244f8fec5",
-      "sourcePath": "output_skills/practices/small-safe-steps",
-      "computedHash": "2e99479f522d51dfa2681ef528edf2e1f46cdcc4538a5df002f5767daf8b65f8",
-      "syncedAt": "2026-05-27T10:40:49Z",
-      "upstreamReview": {
-        "sourceCommit": "dafc979e9d25adba45d8e4c3da3c99219b49dbf1",
-        "disposition": "retain-historical",
-        "note": "The reviewed upstream snapshot no longer contains this skill package."
-      }
-    },
     "strategy-kernel": {
       "source": "saski/skill-factory",
       "sourceType": "github",
