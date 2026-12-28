@@ -27,7 +27,6 @@ Skills:
 - `xp-code-review` - Use to review pending changes for tests, maintainability, and rule alignment.
 - `cross-review` - Use when the user asks one named model (Astra, Sol, Neon, Claude Sonnet, or Claude Opus) to independently check another's existing conclusion against evidence authorized for that reviewer. Do not route ordinary review, implementation, or automated debate here.
 - `lustra` - Use for technical due diligence and code-health audits across security, dependencies, reliability, maintainability, CI, docs, and structure.
-- `pbt-pragmatic-adoption` - Use for first-wave property-based testing in suitable JS/Jest code.
 - `verification-loop` - Use for repository checks and for reporting acceptance in the target environment.
 - `fic-validate-plan` - Use to compare completed implementation against an approved plan.
 

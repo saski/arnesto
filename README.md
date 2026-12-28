@@ -359,8 +359,7 @@ default is concise, natural prose, with lists for scripts, meeting support, and
 study material. Personal facts and reusable knowledge remain in the personal
 knowledge vault.
 
-Portable autonomy and verification rules apply across clients; the old
-[Codex with Astra](.agents/rules/codex-astra.md) entry is a compatibility reference.
+Portable autonomy and verification rules apply across clients.
 The [frontier engineering audit](docs/evaluations/frontier-engineering-audit-2026-12-01.md)
 records updated workflow assumptions, retained controls, and pending measurements.
 

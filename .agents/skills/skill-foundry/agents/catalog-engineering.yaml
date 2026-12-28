@@ -250,20 +250,6 @@ skills:
       - event-modeling
     notes: "BDD specs as approval fixtures. Uses approval-tests for mechanics; pairs with event-modeling for slice specs."
 
-  - name: pbt-pragmatic-adoption
-    category: verification-testing
-    pattern: reviewer
-    owner: engineering
-    status: monitor
-    review_cycle_days: 60
-    benchmark_after_model_update: true
-    platforms:
-      - claude
-      - codex
-      - cursor
-    overlap_with: []
-    notes: "Context-specific to listings-webapp monorepo (Jest + fast-check). Candidate for retirement or generalization."
-
   - name: xp-increase-coverage
     category: verification-testing
     pattern: generator
