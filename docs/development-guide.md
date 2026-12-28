@@ -308,6 +308,7 @@ SKILL_FACTORY=/path/to/skill-factory ./sync-skill-factory.sh --dry-run
 - `~/.claude/skills` -> repo `.agents/skills`
 - `~/.claude/hooks` -> repo `.claude/hooks`
 - `~/.claude/hooks/rtk-rewrite.sh` -> repo `.claude/hooks/rtk-rewrite.sh` -> repo `.agents/hooks/rtk-rewrite.sh`
+- `~/.claude/rules/base.md` -> repo `.agents/rules/base.md` (the only Claude load path; setup removes a legacy `~/CLAUDE.md` symlink to the same file)
 - `~/.gemini/antigravity/mcp_config.json` -> repo `.agents/mcp.json`
 - `~/.gemini/GEMINI.md` -> repo `.agents/rules/base.md`
 - `~/.agents` -> repo `.agents`
@@ -348,7 +349,7 @@ and [Hermes operations](hermes-omniroute-operations.md) for the distinct lanes.
 
 ## Repository Notes
 
-- The root shims `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` point to `.agents/rules/repository.md`; home-level instruction files point to `.agents/rules/base.md`.
+- The root shims `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` point to `.agents/rules/repository.md`; home-level `AGENTS.md`, `GEMINI.md`, and Claude's `~/.claude/rules/base.md` point to `.agents/rules/base.md`.
 - The validator only passes when filesystem inventory, catalogs, the skills index, and domain routing entries are in sync.
 - Adding, removing, renaming, or moving a skill requires the same-change updates to `.agents/docs/skill-factory-skills.md`, the relevant skill-foundry governance catalog, and a bullet in `.agents/docs/skill-domain-routing.md`. Update `README.md`, `PROJECT_STATUS.md`, and provenance lock files when user-facing inventory, status, or source ownership changes.
 - `./pull-and-sync-skills.sh` runs `./validate-skill-library.sh` after every sync so missing index, catalog, or routing updates fail immediately.

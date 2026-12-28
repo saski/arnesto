@@ -256,6 +256,13 @@ setup_claude_config() {
     link_managed_path "$REPO_DIR/.agents/commands" "$HOME/.claude/commands"
     link_managed_path "$REPO_DIR/.agents/skills" "$HOME/.claude/skills"
     link_managed_path "$REPO_DIR/.claude/hooks" "$HOME/.claude/hooks"
+    link_managed_path "$REPO_DIR/.agents/rules/base.md" "$HOME/.claude/rules/base.md"
+
+    # Claude reads the base rules from ~/.claude/rules; a home CLAUDE.md
+    # symlink to the same file would add a second, undeduplicated load path.
+    if [ -L "$HOME/CLAUDE.md" ] && [[ "$(readlink "$HOME/CLAUDE.md")" == *"/.agents/rules/base.md" ]]; then
+        rm "$HOME/CLAUDE.md"
+    fi
 
     install_template_file "$CLAUDE_SETTINGS_TEMPLATE" "$HOME/.claude/settings.json"
 }
@@ -361,7 +368,6 @@ setup_symlinks() {
     setup_opencode_free_worker_config
 
     # Create home-level global instruction symlinks.
-    ln -sfn "$REPO_DIR/.agents/rules/base.md" ~/CLAUDE.md
     ln -sfn "$REPO_DIR/.agents/rules/base.md" ~/AGENTS.md
     ln -sfn "$REPO_DIR/.agents/rules/base.md" ~/GEMINI.md
 
@@ -583,6 +589,19 @@ validate_symlinks() {
         fi
     done
 
+    local claude_rules_path="$HOME/.claude/rules/base.md"
+    if [ ! -L "$claude_rules_path" ] || [[ "$(readlink "$claude_rules_path")" != *"/.agents/rules/base.md" ]]; then
+        echo "❌ $claude_rules_path should point to .agents/rules/base.md"
+        errors=$((errors + 1))
+    else
+        echo "✓ $claude_rules_path → $(readlink "$claude_rules_path")"
+    fi
+
+    if [ -L "$HOME/CLAUDE.md" ] && [[ "$(readlink "$HOME/CLAUDE.md")" == *"/.agents/rules/base.md" ]]; then
+        echo "❌ ~/CLAUDE.md duplicates ~/.claude/rules/base.md; rerun setup to remove it"
+        errors=$((errors + 1))
+    fi
+
     local claude_settings_path="$HOME/.claude/settings.json"
     if [ ! -f "$claude_settings_path" ]; then
         echo "❌ $claude_settings_path is missing"
@@ -701,7 +720,7 @@ validate_symlinks() {
     fi
 
     # Check root configs
-    for config in CLAUDE.md AGENTS.md GEMINI.md; do
+    for config in AGENTS.md GEMINI.md; do
         local path="$HOME/$config"
         if [ ! -L "$path" ]; then
             echo "❌ ~/$config is not a symlink"

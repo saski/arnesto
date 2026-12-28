@@ -143,7 +143,8 @@ test_global_and_repository_rule_wiring_contract() {
     assert_symlink_target "$REPO_DIR/CLAUDE.md" ".agents/rules/repository.md"
     assert_symlink_target "$REPO_DIR/GEMINI.md" ".agents/rules/repository.md"
     assert_contains "$setup" 'ln -sfn "$REPO_DIR/.agents/rules/base.md" ~/AGENTS.md'
-    assert_contains "$setup" 'ln -sfn "$REPO_DIR/.agents/rules/base.md" ~/CLAUDE.md'
+    assert_contains "$setup" 'link_managed_path "$REPO_DIR/.agents/rules/base.md" "$HOME/.claude/rules/base.md"'
+    assert_not_contains "$setup" 'ln -sfn "$REPO_DIR/.agents/rules/base.md" ~/CLAUDE.md'
     assert_contains "$setup" 'ln -sfn "$REPO_DIR/.agents/rules/base.md" ~/GEMINI.md'
     assert_contains "$setup" 'ln -sfn "$REPO_DIR/.agents/rules/base.md" "$HOME/.gemini/GEMINI.md"'
     assert_contains "$setup" '~/$config should point to .agents/rules/base.md'
