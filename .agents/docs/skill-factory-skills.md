@@ -12,7 +12,6 @@ Imported and local sources land in the same tree:
 - **Local sibling skill repos** — seven links resolve into `~/Code/augmented-lean-delivery` and `~/Code/augmentedcode-skills`. The [sibling source lock](../upstreams/local-saski-skills/components.lock.json) records the verified `eferro` remotes.
 - **Product management pack** — `pmprompt/claude-plugin-product-management` (integrity: repo-root `skills-lock.json`; taxonomy and overlaps: [.agents/skills/skill-foundry/agents/catalog-product-management.yaml](../skills/skill-foundry/agents/catalog-product-management.yaml))
 - **Matt Pocock skills** — `mattpocock/skills` (integrity: repo-root `skills-lock.json`; governance: [.agents/skills/skill-foundry/agents/catalog-engineering.yaml](../skills/skill-foundry/agents/catalog-engineering.yaml))
-- **Google Data Cloud skills** — the [reviewed source and package hashes](../upstreams/google-data-cloud/source.json) cover 19 entries. The original installer manifest is retained.
 - **Obsidian Wiki and Vercel** — the [Skills CLI lock](../.skill-lock.json) records the original upstream trees for Obsidian and the installed revision of Vercel's `find-skills`. The [Obsidian review](../upstreams/obsidian-wiki/review.json) records local adaptations.
 - **TypeSafe AI skill** — copied from `typesafe-ai/skills` (integrity: repo-root `skills-lock.json`; governance: [.agents/skills/skill-foundry/agents/catalog-engineering.yaml](../skills/skill-foundry/agents/catalog-engineering.yaml))
 - **Ponytail adaptation** — scoped reuse-first workflow adapted from `DietrichGebert/ponytail`, with MIT notice, pinned source, and local file hashes in `skills-lock.json`
@@ -95,30 +94,6 @@ Imported and local sources land in the same tree:
 | trustworthy-experiments | product-management | Use when asked to "run an A/B test", "design an experiment", "check statistical significance", "trust our results", "avoid false positives", or "experiment guardrails". Helps design, run, and interpret controlled experiments correctly. Based on Ronny Kohavi's framework from "Trustworthy Online Controlled Experiments". |
 | user-feedback-synthesizer | product-management | Analyze collections of user feedback to identify patterns and themes. Use when you have user feedback from multiple sources that needs synthesis. |
 | working-backwards | product-management | Use when asked to "working backwards", "PR/FAQ", "Amazon PR/FAQ", "write a press release", "define a new product", or "write a customer-focused PRD". Helps define products by starting with the customer problem and desired outcome before building. The Working Backwards process (developed at Amazon) forces clarity on customer value before committing engineering resources. |
-
-## Google Data Cloud skills (external sync)
-
-| Skill | Category | Purpose |
-|-------|----------|---------|
-| accidental-data-loss-prevention | safety | Require explicit user consent before irreversible SQL, Cloud Storage, or GCP resource deletion commands. |
-| bigquery-data-transfer-service | developer-tools | Discover and inspect BigQuery Data Transfer Service configurations and ingestion metadata. |
-| building-data-apps | developer-tools | Build data apps, dashboards, and interactive reports with React/Vite or Streamlit over GCP data sources. |
-| data-autocleaning | data-analysis | Profile, clean, and transform data sourced from BigQuery or Cloud Storage in Dataform, dbt, or BigQuery pipelines. |
-| dataform-bigquery | developer-tools | Create, modify, and optimize Dataform SQLX projects and BigQuery ELT pipelines. |
-| dbt-bigquery | developer-tools | Create, modify, troubleshoot, and optimize dbt projects and BigQuery models. |
-| developing-with-bigquery | developer-tools | Route BigQuery query optimization, BigFrames, BigQuery ML, AI functions, and vector search work. |
-| discovering-gcp-data-assets | data-analysis | Find and inspect Google Cloud data assets, schemas, metadata, and governance policies. |
-| gcloud-auth-verification | developer-tools | Diagnose missing Google Cloud authentication and Application Default Credentials issues. |
-| gcp-composer-troubleshooting | developer-tools | Produce evidence-based RCA for Cloud Composer and Airflow DAG or task failures. |
-| gcp-data-pipelines | developer-tools | Primary router for building, managing, and orchestrating data pipelines on Google Cloud. |
-| gcp-dataflow | developer-tools | Write, package, run and troubleshoot Apache Beam pipelines on Google Cloud Dataflow. |
-| gcp-pipeline-orchestration | developer-tools | Generate, update, deploy, and trigger Cloud Composer orchestration pipeline definitions. |
-| gcp-pipeline-resource-provisioning | developer-tools | Provision supported GCP data-pipeline resources declaratively through deployment.yaml. |
-| gcp-spark | data-analysis | Develop and troubleshoot Spark ETL and ML work on Dataproc clusters or serverless Spark. |
-| managing-python-dependencies | developer-tools | Detect and use the project dependency manager before installing packages or running Python code. |
-| ml-best-practices | data-analysis | Guide machine learning and data analysis workflows, including clustering, classification, regression, forecasting, and statistical testing. |
-| notebook-guidance | data-analysis | Structure, execute, and validate Jupyter notebooks for data analysis, visualization, and BigQuery SQL. |
-| skill-repair | skill-governance | Repair failed skill installations and update installer manifests after fixes. |
 
 ## Optional efficiency tools
 
