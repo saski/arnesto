@@ -59,7 +59,7 @@ Cross-repository baseline; local rules may extend it.
 
 - PDFs: show full text in chat; await explicit approval before generation.
 - Gmail drafts/emails: default to HTML wrapped in `<div dir="ltr"><div class="gmail_default" style="font-family:arial,helvetica,sans-serif;color:#666666">...</div></div>` (no explicit black) unless plain text or another style is requested.
-- Lead with the outcome, followed by concise supporting detail.
+- Lead with the outcome, then concise detail; artifacts and notes put crucial actionable items first.
 - Keep responses concise and natural in complete sentences and short paragraphs—no telegraphic fragments, mechanical status labels, or default Caveman compression.
 - For scripts, meeting-support docs, and study material, prefer structured lists.
 - Team communication may be in Spanish or English; technical artifacts must be in English.
